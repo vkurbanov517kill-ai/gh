@@ -102,7 +102,7 @@ export default function App() {
               <Cpu className="h-5 w-5" strokeWidth={2.2} />
             </span>
             <span className="text-lg font-extrabold tracking-tight text-ink-50">
-              Forge<span className="text-accent-glow">.</span>
+              Wiki<span className="text-accent-glow">PC</span>
             </span>
           </button>
 
