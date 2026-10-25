@@ -35,7 +35,7 @@ export function tierLabel(tier: string): string {
     case 'mid':
       return 'Средний';
     case 'high':
-      return 'Субфлагман';
+      return 'Суб-флагман';
     case 'flagship':
       return 'Флагман';
     default:
