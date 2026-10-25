@@ -1,0 +1,100 @@
+import { Check, X, Plus } from 'lucide-react';
+import { type PCComponent, type CategoryMeta } from '@/data/components';
+import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
+
+interface Props {
+  component: PCComponent;
+  category: CategoryMeta;
+  onToggleCompare: (id: string) => void;
+  inCompare: boolean;
+  compareDisabled?: boolean;
+  onSelect: (c: PCComponent) => void;
+}
+
+export default function ComponentCard({
+  component,
+  category,
+  onToggleCompare,
+  inCompare,
+  compareDisabled,
+  onSelect,
+}: Props) {
+  const Icon = getIcon(category.icon);
+
+  return (
+    <div
+      className={`group surface relative flex flex-col overflow-hidden p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-600 hover:shadow-card ${
+        inCompare ? 'ring-1 ring-accent/50' : ''
+      }`}
+    >
+      {/* Top: icon + tier + compare */}
+      <div className="flex items-start justify-between">
+        <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-glow transition-transform duration-300 group-hover:scale-105">
+          <Icon className="h-5 w-5" strokeWidth={2} />
+        </span>
+        <div className="flex items-center gap-2">
+          <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
+            {tierLabel(component.priceTier)}
+          </span>
+        </div>
+      </div>
+
+      {/* Brand + name */}
+      <button onClick={() => onSelect(component)} className="mt-3 text-left">
+        <div className="text-xs font-medium uppercase tracking-wider text-ink-400">{component.brand}</div>
+        <div className="mt-0.5 text-base font-semibold leading-snug text-ink-50 transition-colors group-hover:text-accent-glow">
+          {component.name}
+        </div>
+      </button>
+
+      {/* Tagline */}
+      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-400">{component.tagline}</p>
+
+      {/* Spec highlights (first 3) */}
+      <ul className="mt-3 space-y-1.5 border-t border-ink-700/70 pt-3">
+        {component.specs.slice(0, 3).map((s) => (
+          <li key={s.label} className="flex items-baseline justify-between gap-2 text-xs">
+            <span className="text-ink-400">{s.label}</span>
+            <span className="truncate font-medium text-ink-200">{s.value}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Use-case tags */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {component.useCases.slice(0, 3).map((u) => (
+          <span key={u} className="chip pointer-events-none text-[10px]">
+            {useCaseLabel(u)}
+          </span>
+        ))}
+      </div>
+
+      {/* Footer: price + actions */}
+      <div className="mt-auto flex items-center justify-between pt-4">
+        <div className="font-mono text-sm font-semibold text-ink-100">
+          {formatPrice(component.priceLow, component.priceHigh)}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => onToggleCompare(component.id)}
+            disabled={compareDisabled && !inCompare}
+            title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
+            className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
+              inCompare
+                ? 'border-accent/50 bg-accent/15 text-accent-glow'
+                : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
+            }`}
+          >
+            {inCompare ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          </button>
+          <button
+            onClick={() => onSelect(component)}
+            className="rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+          >
+            Подробно
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
