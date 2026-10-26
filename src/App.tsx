@@ -278,7 +278,7 @@ export default function App() {
                               {cat.label} · {tierLabel(c.priceTier)}
                             </div>
                           </div>
-                          <span className="text-xs text-ink-400">от {Math.round((c.priceLow * 92) / 100) * 100} ₽</span>
+
                         </button>
                       </li>
                     );

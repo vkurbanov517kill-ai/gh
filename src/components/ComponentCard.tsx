@@ -1,6 +1,6 @@
 import { Check, X, Plus, Calendar, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -89,31 +89,26 @@ export default function ComponentCard({
         ))}
       </div>
 
-      {/* Footer: price + actions */}
-      <div className="mt-auto flex items-center justify-between pt-4">
-        <div className="font-mono text-sm font-semibold text-ink-100">
-          {formatPrice(component.priceLow, component.priceHigh)}
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => onToggleCompare(component.id)}
-            disabled={compareDisabled && !inCompare}
-            title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
-            className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
-              inCompare
-                ? 'border-accent/50 bg-accent/15 text-accent-glow'
-                : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
-            }`}
-          >
-            {inCompare ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          </button>
-          <button
-            onClick={() => onSelect(component)}
-            className="rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
-          >
-            Подробно
-          </button>
-        </div>
+      {/* Footer: actions */}
+      <div className="mt-auto flex items-center justify-end gap-1.5 pt-4">
+        <button
+          onClick={() => onToggleCompare(component.id)}
+          disabled={compareDisabled && !inCompare}
+          title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
+          className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
+            inCompare
+              ? 'border-accent/50 bg-accent/15 text-accent-glow'
+              : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
+          }`}
+        >
+          {inCompare ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+        </button>
+        <button
+          onClick={() => onSelect(component)}
+          className="rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+        >
+          Подробно
+        </button>
       </div>
     </div>
   );

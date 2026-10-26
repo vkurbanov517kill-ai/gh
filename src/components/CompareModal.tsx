@@ -1,6 +1,6 @@
 import { X, Check, Minus } from 'lucide-react';
 import { type PCComponent, CATEGORIES } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
 
 interface Props {
   items: PCComponent[];
@@ -67,7 +67,6 @@ export default function CompareModal({ items, onClose }: Props) {
                         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${tierColor(c.priceTier)}`}>
                           {tierLabel(c.priceTier)}
                         </span>
-                        <span className="font-mono text-xs text-ink-300">{formatPrice(c.priceLow, c.priceHigh)}</span>
                       </div>
                     </th>
                   );
@@ -136,19 +135,6 @@ export default function CompareModal({ items, onClose }: Props) {
                           {useCaseLabel(u)}
                         </span>
                       ))}
-                    </div>
-                  </td>
-                ))}
-              </tr>
-              {/* Price highlight row */}
-              <tr>
-                <td className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink-500">
-                  Цена
-                </td>
-                {items.map((c) => (
-                  <td key={c.id} className="border-l border-ink-700/60 px-4 py-3">
-                    <div className="font-mono text-sm font-bold text-accent-glow">
-                      {formatPrice(c.priceLow, c.priceHigh)}
                     </div>
                   </td>
                 ))}

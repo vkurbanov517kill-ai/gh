@@ -1,6 +1,6 @@
 import { X, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -82,12 +82,7 @@ export default function ComponentModal({ component, onClose }: Props) {
 
         {/* Body */}
         <div className="max-h-[60vh] overflow-y-auto p-6">
-          <div className="flex items-baseline justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-400">Характеристики</h3>
-            <span className="font-mono text-sm font-semibold text-ink-100">
-              {formatPrice(component.priceLow, component.priceHigh)}
-            </span>
-          </div>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-400">Характеристики</h3>
           <dl className="mt-3 divide-y divide-ink-700/70">
             {component.specs.map((s) => (
               <div key={s.label} className="grid grid-cols-2 gap-3 py-2.5 text-sm">

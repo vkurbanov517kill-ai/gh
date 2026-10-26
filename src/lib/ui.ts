@@ -77,16 +77,4 @@ export function useCaseLabel(u: UseCase): string {
   }
 }
 
-// Ориентировочный курс USD → RUB. Меняйте это значение, чтобы перевычислить все цены разом.
-const USD_TO_RUB = 92;
 
-function toRub(usd: number): number {
-  return Math.round((usd * USD_TO_RUB) / 100) * 100;
-}
-
-export function formatPrice(low: number, high: number): string {
-  const lo = toRub(low);
-  const hi = toRub(high);
-  if (lo === hi) return `${lo.toLocaleString('ru-RU')} ₽`;
-  return `${lo.toLocaleString('ru-RU')}–${hi.toLocaleString('ru-RU')} ₽`;
-}
