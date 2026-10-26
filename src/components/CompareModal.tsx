@@ -75,6 +75,39 @@ export default function CompareModal({ items, onClose }: Props) {
               </tr>
             </thead>
             <tbody>
+              {/* Year row */}
+              <tr>
+                <td className="border-b border-ink-700/60 px-4 py-3 text-xs font-medium uppercase tracking-wider text-ink-400">
+                  Год выпуска
+                </td>
+                {items.map((c) => (
+                  <td key={c.id} className="border-b border-l border-ink-700/60 px-4 py-3 text-sm font-medium text-ink-100">
+                    {c.releaseYear}
+                  </td>
+                ))}
+              </tr>
+              {/* Architecture row */}
+              <tr className="bg-ink-900/40">
+                <td className="border-b border-ink-700/60 px-4 py-3 text-xs font-medium uppercase tracking-wider text-ink-400">
+                  Архитектура
+                </td>
+                {items.map((c) => (
+                  <td key={c.id} className="border-b border-l border-ink-700/60 px-4 py-3 text-sm font-medium text-ink-100">
+                    {c.architecture ?? <span className="inline-flex items-center text-ink-500"><Minus className="h-3.5 w-3.5" /></span>}
+                  </td>
+                ))}
+              </tr>
+              {/* Operating temperature row */}
+              <tr>
+                <td className="border-b border-ink-700/60 px-4 py-3 text-xs font-medium uppercase tracking-wider text-ink-400">
+                  Раб. температура
+                </td>
+                {items.map((c) => (
+                  <td key={c.id} className="border-b border-l border-ink-700/60 px-4 py-3 text-sm font-medium text-ink-100">
+                    {c.operatingTemp ?? <span className="inline-flex items-center text-ink-500"><Minus className="h-3.5 w-3.5" /></span>}
+                  </td>
+                ))}
+              </tr>
               {rows.map((row, i) => (
                 <tr key={row.label} className={i % 2 === 0 ? 'bg-ink-900/40' : ''}>
                   <td className="border-b border-ink-700/60 px-4 py-3 text-xs font-medium uppercase tracking-wider text-ink-400">

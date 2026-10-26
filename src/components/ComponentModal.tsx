@@ -1,4 +1,4 @@
-import { X, Cpu } from 'lucide-react';
+import { X, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
 
@@ -60,6 +60,18 @@ export default function ComponentModal({ component, onClose }: Props) {
               <Cpu className="h-3 w-3" />
               Релиз {component.releaseYear}
             </span>
+            {component.architecture && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-900 px-2.5 py-0.5 text-xs text-ink-300">
+                <Cpu className="h-3 w-3" />
+                {component.architecture}
+              </span>
+            )}
+            {component.operatingTemp && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-900 px-2.5 py-0.5 text-xs text-ink-300">
+                <Thermometer className="h-3 w-3" />
+                {component.operatingTemp}
+              </span>
+            )}
             {component.useCases.map((u) => (
               <span key={u} className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${useCaseColors[u]}`}>
                 {useCaseLabel(u)}

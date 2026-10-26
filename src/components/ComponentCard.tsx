@@ -1,4 +1,4 @@
-import { Check, X, Plus } from 'lucide-react';
+import { Check, X, Plus, Calendar, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, formatPrice } from '@/lib/ui';
 
@@ -46,6 +46,26 @@ export default function ComponentCard({
           {component.name}
         </div>
       </button>
+
+      {/* Meta chips: year / architecture / temp */}
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+          <Calendar className="h-3 w-3 text-ink-500" />
+          {component.releaseYear}
+        </span>
+        {component.architecture && (
+          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+            <Cpu className="h-3 w-3 text-ink-500" />
+            <span className="truncate max-w-[120px]">{component.architecture}</span>
+          </span>
+        )}
+        {component.operatingTemp && (
+          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+            <Thermometer className="h-3 w-3 text-ink-500" />
+            <span className="truncate max-w-[120px]">{component.operatingTemp}</span>
+          </span>
+        )}
+      </div>
 
       {/* Tagline */}
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-400">{component.tagline}</p>

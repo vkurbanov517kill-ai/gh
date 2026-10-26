@@ -30,6 +30,10 @@ export interface PCComponent {
   releaseYear: number;
   tagline: string;
   specs: SpecItem[];
+  /** Архитектура / поколение (для CPU — микроархитектура, для GPU — семейство чипа, для RAM — DDR-поколение). Пустая строка — нет данных. */
+  architecture?: string;
+  /** Рабочий температурный диапазон в °C (макс. допустимая температура под нагрузкой). Пустая строка — не применимо. */
+  operatingTemp?: string;
   /** Filterable key/value facets used for per-category filtering. */
   facets: Record<string, string>;
   icon: string; // lucide-react icon name
@@ -202,6 +206,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '24 ядра на 6.0 ГГц — самый быстрый игровой чип Intel.',
     icon: 'Cpu',
+    architecture: 'Raptor Lake Refresh',
+    operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'flagship' },
     specs: [
       { label: 'Ядра / Потоки', value: '24 (8P + 16E) / 32' },
@@ -226,6 +232,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '14 ядер, 5.3 ГГц — золотая середина цены и производительности.',
     icon: 'Cpu',
+    architecture: 'Raptor Lake Refresh',
+    operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'mid' },
     specs: [
       { label: 'Ядра / Потоки', value: '14 (6P + 8E) / 20' },
@@ -250,6 +258,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '4 ядра, 4.7 ГГц — игровой начальный уровень без излишеств.',
     icon: 'Cpu',
+    architecture: 'Raptor Lake Refresh',
+    operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '4 / 8' },
@@ -274,6 +284,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '16 ядер Zen 4 на 5.7 ГГц — монстр для создания контента.',
     icon: 'Cpu',
+    architecture: 'Zen 4',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM5', priceTier: 'flagship' },
     specs: [
       { label: 'Ядра / Потоки', value: '16 / 32' },
@@ -298,6 +310,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '8 ядер с 3D V-Cache — король игрового FPS.',
     icon: 'Cpu',
+    architecture: 'Zen 4 (3D V-Cache)',
+    operatingTemp: 'до 89 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM5', priceTier: 'high' },
     specs: [
       { label: 'Ядра / Потоки', value: '8 / 16' },
@@ -322,6 +336,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '6 ядер Zen 4, 65 Вт — энергоэффективный и неожиданно бодрый.',
     icon: 'Cpu',
+    architecture: 'Zen 4',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM5', priceTier: 'mid' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -346,6 +362,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: 'APG-апгрейд для AM4 с 3D V-Cache — продлите жизнь старой сборке.',
     icon: 'Cpu',
+    architecture: 'Zen 3 (3D V-Cache)',
+    operatingTemp: 'до 90 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'mid' },
     specs: [
       { label: 'Ядра / Потоки', value: '8 / 16' },
@@ -370,6 +388,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '6 ядер Zen 3 за ~120$ — народный чемпион на AM4.',
     icon: 'Cpu',
+    architecture: 'Zen 3',
+    operatingTemp: 'до 90 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -396,6 +416,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '24 ГБ GDDR6X — 4K path-tracing без компромиссов.',
     icon: 'MonitorPlay',
+    architecture: 'Ada Lovelace',
+    operatingTemp: 'до 88 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship' },
     specs: [
       { label: 'GPU', value: 'AD102 (Ada Lovelace)' },
@@ -420,6 +442,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '16 ГБ GDDR6X — высокий FPS в 4K без налога 4090.',
     icon: 'MonitorPlay',
+    architecture: 'Ada Lovelace',
+    operatingTemp: 'до 88 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high' },
     specs: [
       { label: 'GPU', value: 'AD103 (Ada Lovelace)' },
@@ -444,6 +468,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '12 ГБ GDDR6X — отличный 1440p с генерацией кадров DLSS 3.',
     icon: 'MonitorPlay',
+    architecture: 'Ada Lovelace',
+    operatingTemp: 'до 88 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'high' },
     specs: [
       { label: 'GPU', value: 'AD103 (Ada Lovelace)' },
@@ -468,6 +494,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '8 ГБ GDDR6 — золотая середина 1080p с DLSS 3.',
     icon: 'MonitorPlay',
+    architecture: 'Ada Lovelace',
+    operatingTemp: 'до 88 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget' },
     specs: [
       { label: 'GPU', value: 'AD107 (Ada Lovelace)' },
@@ -492,6 +520,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '24 ГБ GDDR6 — флагман AMD с огромным запасом видеопамяти.',
     icon: 'MonitorPlay',
+    architecture: 'RDNA 3',
+    operatingTemp: 'до 110 °C (Hotspot)',
     facets: { brand: 'AMD', vram: '24 GB', priceTier: 'high' },
     specs: [
       { label: 'GPU', value: 'Navi 31 (RDNA 3)' },
@@ -516,6 +546,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '16 ГБ GDDR6 — лидер по соотношению цены и FPS в 1440p.',
     icon: 'MonitorPlay',
+    architecture: 'RDNA 3',
+    operatingTemp: 'до 110 °C (Hotspot)',
     facets: { brand: 'AMD', vram: '16 GB', priceTier: 'mid' },
     specs: [
       { label: 'GPU', value: 'Navi 32 (RDNA 3)' },
@@ -540,6 +572,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '8 ГБ GDDR6 — 1080p на строгий бюджет.',
     icon: 'MonitorPlay',
+    architecture: 'RDNA 3',
+    operatingTemp: 'до 110 °C (Hotspot)',
     facets: { brand: 'AMD', vram: '8 GB', priceTier: 'budget' },
     specs: [
       { label: 'GPU', value: 'Navi 33 (RDNA 3)' },
@@ -564,6 +598,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '12 ГБ GDDR6 — бюджетная неожиданность Intel Battlemage.',
     icon: 'MonitorPlay',
+    architecture: 'Battlemage',
+    operatingTemp: 'до 95 °C (GPU)',
     facets: { brand: 'Intel', vram: '12 GB', priceTier: 'budget' },
     specs: [
       { label: 'GPU', value: 'BMG-G21 (Battlemage)' },
@@ -736,6 +772,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'CL30 DDR5-6000 — золотая середина для Ryzen со стилем.',
     icon: 'MemoryStick',
+    architecture: 'DDR5',
+    operatingTemp: '0…85 °C',
     facets: { brand: 'Corsair', type: 'DDR5', priceTier: 'high' },
     specs: [
       { label: 'Объём', value: '32 ГБ (2x 16 ГБ)' },
@@ -760,6 +798,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'EXPO-профиль DDR5-6000 CL30 — идеальная пара для AM5.',
     icon: 'MemoryStick',
+    architecture: 'DDR5',
+    operatingTemp: '0…85 °C',
     facets: { brand: 'G.Skill', type: 'DDR5', priceTier: 'high' },
     specs: [
       { label: 'Объём', value: '32 ГБ (2x 16 ГБ)' },
@@ -784,6 +824,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'Низкопрофильная DDR5-5600 — без RGB-наценки.',
     icon: 'MemoryStick',
+    architecture: 'DDR5',
+    operatingTemp: '0…85 °C',
     facets: { brand: 'Corsair', type: 'DDR5', priceTier: 'mid' },
     specs: [
       { label: 'Объём', value: '32 ГБ (2x 16 ГБ)' },
@@ -808,6 +850,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Plug-and-play DDR5-6000 CL36 по разумной цене.',
     icon: 'MemoryStick',
+    architecture: 'DDR5',
+    operatingTemp: '0…85 °C',
     facets: { brand: 'Kingston', type: 'DDR5', priceTier: 'mid' },
     specs: [
       { label: 'Объём', value: '32 ГБ (2x 16 ГБ)' },
@@ -832,6 +876,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'JEDEC DDR4-3200 для AM4 и старых плат Intel.',
     icon: 'MemoryStick',
+    architecture: 'DDR4',
+    operatingTemp: '0…95 °C',
     facets: { brand: 'Crucial', type: 'DDR4', priceTier: 'budget' },
     specs: [
       { label: 'Объём', value: '16 ГБ (2x 8 ГБ)' },
@@ -856,6 +902,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '64 ГБ DDR5-6400 CL32 — для серьёзных авторов контента.',
     icon: 'MemoryStick',
+    architecture: 'DDR5',
+    operatingTemp: '0…85 °C',
     facets: { brand: 'G.Skill', type: 'DDR5', priceTier: 'flagship' },
     specs: [
       { label: 'Объём', value: '64 ГБ (2x 32 ГБ)' },
@@ -882,6 +930,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'PCIe 4.0 на 7 450 МБ/с — эталонная надёжность.',
     icon: 'HardDrive',
+    operatingTemp: '0…70 °C',
     facets: { brand: 'Samsung', form: 'NVMe', priceTier: 'high' },
     specs: [
       { label: 'Интерфейс', value: 'PCIe 4.0 x4 NVMe' },
@@ -906,6 +955,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '7 300 МБ/с PCIe 4.0 — проверенный игровой фаворит.',
     icon: 'HardDrive',
+    operatingTemp: '0…70 °C',
     facets: { brand: 'WD', form: 'NVMe', priceTier: 'mid' },
     specs: [
       { label: 'Интерфейс', value: 'PCIe 4.0 x4 NVMe' },
@@ -930,6 +980,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'QLC PCIe 4.0 по бюджетной цене — отлично для второго диска.',
     icon: 'HardDrive',
+    operatingTemp: '0…70 °C',
     facets: { brand: 'Crucial', form: 'NVMe', priceTier: 'budget' },
     specs: [
       { label: 'Интерфейс', value: 'PCIe 4.0 x4 NVMe' },
@@ -954,6 +1005,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2020,
     tagline: 'Проверенный PCIe 4.0 TLC — надёжный универсал.',
     icon: 'HardDrive',
+    operatingTemp: '0…70 °C',
     facets: { brand: 'Samsung', form: 'NVMe', priceTier: 'mid' },
     specs: [
       { label: 'Интерфейс', value: 'PCIe 4.0 x4 NVMe' },
@@ -978,6 +1030,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'CMR 7200 об/мин — ёмкие диски для NAS и архивов.',
     icon: 'HardDrive',
+    operatingTemp: '5…60 °C',
     facets: { brand: 'Seagate', form: 'HDD', priceTier: 'budget' },
     specs: [
       { label: 'Интерфейс', value: 'SATA 6 Гбит/с' },
@@ -1002,6 +1055,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: 'SATA SSD для ноутбуков и унаследованных ПК.',
     icon: 'HardDrive',
+    operatingTemp: '0…70 °C',
     facets: { brand: 'WD', form: 'SATA SSD', priceTier: 'budget' },
     specs: [
       { label: 'Интерфейс', value: 'SATA 6 Гбит/с' },
@@ -1028,6 +1082,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: '80+ Gold, полностью модульный — тихий и надёжный.',
     icon: 'Plug',
+    operatingTemp: '0…50 °C (непрерывно)',
     facets: { brand: 'Corsair', rating: '80+ Gold', priceTier: 'high' },
     specs: [
       { label: 'Мощность', value: '850 Вт' },
@@ -1052,6 +1107,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '80+ Titanium, гибридный вентилятор, гарантия 12 лет.',
     icon: 'Plug',
+    operatingTemp: '0…50 °C (непрерывно)',
     facets: { brand: 'Seasonic', rating: '80+ Titanium', priceTier: 'flagship' },
     specs: [
       { label: 'Мощность', value: '1000 Вт' },
@@ -1076,6 +1132,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'Gold-сертификат и ATX 3.0 с 12VHPWR по разумной цене.',
     icon: 'Plug',
+    operatingTemp: '0…50 °C (непрерывно)',
     facets: { brand: 'EVGA', rating: '80+ Gold', priceTier: 'high' },
     specs: [
       { label: 'Мощность', value: '850 Вт' },
@@ -1100,6 +1157,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Gold-КПД с фирменной акустикой be quiet!.',
     icon: 'Plug',
+    operatingTemp: '0…50 °C (непрерывно)',
     facets: { brand: 'be quiet!', rating: '80+ Gold', priceTier: 'high' },
     specs: [
       { label: 'Мощность', value: '850 Вт' },
@@ -1124,6 +1182,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: 'Начальный 80+ Bronze для бюджетных сборок.',
     icon: 'Plug',
+    operatingTemp: '0…40 °C',
     facets: { brand: 'Corsair', rating: '80+ Gold', priceTier: 'budget' },
     specs: [
       { label: 'Мощность', value: '650 Вт' },
@@ -1150,6 +1209,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2019,
     tagline: 'Двухбашенный воздух, конкурирующий с СЖО 360 мм.',
     icon: 'Fan',
+    operatingTemp: 'поддержка CPU до 220 Вт TDP',
     facets: { brand: 'Noctua', type: 'Воздух', priceTier: 'high' },
     specs: [
       { label: 'Тип', value: 'Двухбашенный воздух' },
@@ -1174,6 +1234,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: 'Тихое воздушное охлаждение класса 250 Вт в чёрном.',
     icon: 'Fan',
+    operatingTemp: 'поддержка CPU до 250 Вт TDP',
     facets: { brand: 'be quiet!', type: 'Воздух', priceTier: 'high' },
     specs: [
       { label: 'Тип', value: 'Двухбашенный воздух' },
@@ -1198,6 +1259,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2020,
     tagline: 'СЖО 360 мм с яркой RGB Capellix и мощными вентиляторами.',
     icon: 'Fan',
+    operatingTemp: 'помпа 0…50 °C, жидкость до 60 °C',
     facets: { brand: 'Corsair', type: 'СЖО 360мм', priceTier: 'flagship' },
     specs: [
       { label: 'Тип', value: 'СЖО 360 мм' },
@@ -1222,6 +1284,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Лучшая СЖО по соотношению цена/результат — вентиляторы V2 и толстый радиатор.',
     icon: 'Fan',
+    operatingTemp: 'помпа 0…50 °C, жидкость до 60 °C',
     facets: { brand: 'Arctic', type: 'СЖО 360мм', priceTier: 'high' },
     specs: [
       { label: 'Тип', value: 'СЖО 360 мм' },
@@ -1246,6 +1309,7 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Проверенный однобашенный воздух для скромных бюджетов.',
     icon: 'Fan',
+    operatingTemp: 'поддержка CPU до 150 Вт TDP',
     facets: { brand: 'be quiet!', type: 'Воздух', priceTier: 'budget' },
     specs: [
       { label: 'Тип', value: 'Однобашенный воздух' },
@@ -1394,6 +1458,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '27" 1440p 240 Гц OLED — эталон OLED для киберспорта.',
     icon: 'Monitor',
+    architecture: 'OLED (WOLED)',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'LG', resolution: '1440p', priceTier: 'flagship' },
     specs: [
       { label: 'Матрица', value: 'OLED (матовая)' },
@@ -1418,6 +1484,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: '27" 1440p 240 Гц OLED с собственным радиатором.',
     icon: 'Monitor',
+    architecture: 'OLED (WOLED)',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'ASUS', resolution: '1440p', priceTier: 'flagship' },
     specs: [
       { label: 'Матрица', value: 'OLED (матовая)' },
@@ -1442,6 +1510,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '32" 1440p 240 Гц VA — высокая частота в 1440p с изгибом.',
     icon: 'Monitor',
+    architecture: 'VA (изогнутая)',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'Samsung', resolution: '1440p', priceTier: 'high' },
     specs: [
       { label: 'Матрица', value: 'VA (изгиб 1000R)' },
@@ -1466,6 +1536,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '34" QD-OLED ультраширокий 165 Гц — эффект погружения и красота.',
     icon: 'Monitor',
+    architecture: 'QD-OLED',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'Dell', resolution: 'Ultrawide', priceTier: 'high' },
     specs: [
       { label: 'Матрица', value: 'QD-OLED' },
@@ -1490,6 +1562,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '27" 4K-хаб USB-C с IPS Black для творцов.',
     icon: 'Monitor',
+    architecture: 'IPS Black',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'Dell', resolution: '4K', priceTier: 'mid' },
     specs: [
       { label: 'Матрица', value: 'IPS Black' },
@@ -1514,6 +1588,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: '24" 1080p IPS 165 Гц — бюджетная киберспортивная ценность.',
     icon: 'Monitor',
+    architecture: 'IPS',
+    operatingTemp: '0…40 °C (рабочая)',
     facets: { brand: 'ASUS', resolution: '1080p', priceTier: 'budget' },
     specs: [
       { label: 'Матрица', value: 'IPS' },
@@ -1540,6 +1616,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: '6 ядер Zen 3 со встроенной графикой — народный APU для сборок без видеокарты.',
     icon: 'Cpu',
+    architecture: 'Zen 3 (Cezanne)',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -1564,6 +1642,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2021,
     tagline: '8 ядер Zen 3 + Vega 8 — рабочая лошадка APU для офисно-игровых сборок.',
     icon: 'Cpu',
+    architecture: 'Zen 3 (Cezanne)',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '8 / 16' },
@@ -1588,6 +1668,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '6 ядер Zen 3 по цене бюджетника — самый народный чип AM4.',
     icon: 'Cpu',
+    architecture: 'Zen 3 (Vermeer)',
+    operatingTemp: 'до 90 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -1612,6 +1694,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Самый доступный 6-ядерный Zen 4 на AM5 — народный выбор нового поколения.',
     icon: 'Cpu',
+    architecture: 'Zen 4',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM5', priceTier: 'mid' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -1636,6 +1720,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '6 ядер Alder Lake без iGPU — народная классика для игровых сборок.',
     icon: 'Cpu',
+    architecture: 'Alder Lake',
+    operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -1660,6 +1746,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '10 ядер (6P+4E) Raptor Lake Refresh — народный mid-range Intel.',
     icon: 'Cpu',
+    architecture: 'Raptor Lake Refresh',
+    operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'mid' },
     specs: [
       { label: 'Ядра / Потоки', value: '10 (6P + 4E) / 16' },
@@ -1684,6 +1772,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '6 ядер Zen 4 на AM5 с NPU — народный бюджетник с AI-ускорителем.',
     icon: 'Cpu',
+    architecture: 'Zen 4 (Phoenix)',
+    operatingTemp: 'до 95 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM5', priceTier: 'budget' },
     specs: [
       { label: 'Ядра / Потоки', value: '6 / 12' },
@@ -1710,6 +1800,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '32 ГБ GDDR7 и Blackwell — абсолютный флагсмен для 4K и AI.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '32 GB', priceTier: 'flagship' },
     specs: [
       { label: 'GPU', value: 'GB202 (Blackwell)' },
@@ -1734,6 +1826,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '16 ГБ GDDR7 на Blackwell — флагманская производительность 4K.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high' },
     specs: [
       { label: 'GPU', value: 'GB203 (Blackwell)' },
@@ -1758,6 +1852,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '16 ГБ GDDR7 — премиальный 1440p с запасом под 4K.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high' },
     specs: [
       { label: 'GPU', value: 'GB203 (Blackwell)' },
@@ -1782,6 +1878,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '12 ГБ GDDR7 — народный 1440p-фаворит поколения Blackwell.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'mid' },
     specs: [
       { label: 'GPU', value: 'GB205 (Blackwell)' },
@@ -1806,6 +1904,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '16 ГБ GDDR7 в 1080p-сегменте — запас под DLSS 4 и текстуры.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'mid' },
     specs: [
       { label: 'GPU', value: 'GB206 (Blackwell)' },
@@ -1830,6 +1930,8 @@ export const COMPONENTS: PCComponent[] = [
     releaseYear: 2025,
     tagline: '8 ГБ GDDR7 — самый доступный Blackwell для народной 1080p-сборки.',
     icon: 'MonitorPlay',
+    architecture: 'Blackwell',
+    operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget' },
     specs: [
       { label: 'GPU', value: 'GB206 (Blackwell)' },
