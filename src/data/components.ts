@@ -77,7 +77,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'cpu',
     label: 'Процессоры',
     singular: 'Процессор',
-    blurb: 'Двигатель вашей сборки — ядра, частоты и набор инструкций задают потолок производительности.',
+    blurb: 'Двигатель вашей сборки — ядра, частоты и набор инструкций задают потолок производительности',
     icon: 'Cpu',
     accent: 'from-cyan-500/20 to-blue-500/10',
     filters: [
@@ -90,7 +90,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'gpu',
     label: 'Видеокарты',
     singular: 'Видеокарта',
-    blurb: 'Пиксели и кадры — главный фактор игровой производительности и скорости рендера.',
+    blurb: 'Пиксели и кадры — главный фактор игровой производительности и скорости рендера',
     icon: 'MonitorPlay',
     accent: 'from-emerald-500/20 to-cyan-500/10',
     filters: [
@@ -104,7 +104,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'motherboard',
     label: 'Материнские платы',
     singular: 'Мат. плата',
-    blurb: 'Каркас, соединяющий все узлы. Чипсет и сокет определяют, что можно установить и разгонять.',
+    blurb: 'Каркас, соединяющий все компоненты. Чипсет и сокет определяют, что можно установить и разгонять',
     icon: 'CircuitBoard',
     accent: 'from-amber-500/20 to-rose-500/10',
     filters: [
@@ -117,7 +117,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'ram',
     label: 'Оперативная память',
     singular: 'Память',
-    blurb: 'Рабочая память для ОС и приложений. Объём, скорость и задержки формируют запас под многозадачность.',
+    blurb: 'Рабочая память для ОС и приложений. Объём, скорость и задержки формируют запас под многозадачность',
     icon: 'MemoryStick',
     accent: 'from-violet-500/20 to-fuchsia-500/10',
     filters: [
@@ -130,7 +130,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'storage',
     label: 'Накопители',
     singular: 'Накопитель',
-    blurb: 'NVMe, SATA SSD и HDD — баланс скорости, объёма и цены за гигабайт.',
+    blurb: 'NVMe, SATA SSD и HDD — баланс скорости, объёма и цены за гигабайт',
     icon: 'HardDrive',
     accent: 'from-sky-500/20 to-indigo-500/10',
     filters: [
@@ -143,7 +143,7 @@ export const CATEGORIES: CategoryMeta[] = [
     id: 'psu',
     label: 'Блоки питания',
     singular: 'Блок питания',
-    blurb: 'Чистое и стабильное питание незаменимо. Запас по мощности и сертификат 80 Plus защищают инвестиции.',
+    blurb: 'Чистое и стабильное питание незаменимо. Запас по мощности и сертификат 80 Plus защищают инвестиции',
     icon: 'Plug',
     accent: 'from-yellow-500/20 to-amber-500/10',
     filters: [

@@ -62,7 +62,7 @@ export default function CategorySection({
             </span>
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-ink-50">{category.label}</h2>
-              <p className="mt-0.5 max-w-2xl text-sm text-ink-400">{category.blurb}</p>
+              <p className="mt-0.5 max-w-2xl text-ink-400" style={{ fontSize: '20px' }}>{category.blurb}</p>
             </div>
           </div>
         </div>

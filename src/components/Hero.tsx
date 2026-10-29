@@ -18,9 +18,8 @@ export default function Hero({ onJump }: { onJump: (id: any) => void }) {
           </span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-300 sm:text-lg">
-          Сфокусированный справочник для сборщиков ПК — реальные характеристики, фильтры по важному и
-          сравнение до трёх компонентов бок о бок.
+        <p className="mx-auto mt-5 max-w-xl text-balance leading-relaxed text-ink-300" style={{ fontSize: '20px' }}>
+          Сайт для подбора комплектующих своего домашнего компьютера
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
