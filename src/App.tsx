@@ -275,7 +275,7 @@ export default function App() {
                               {c.brand} {c.name}
                             </div>
                             <div className="truncate text-xs text-ink-400">
-                              {cat.label} · {tierLabel(c.priceTier)}
+                              {cat.label} · {tierLabel(c.priceTier)}{c.facets.version ? ` · ${c.facets.version === 'desktop' ? 'Десктоп' : 'Мобильная'}` : ''}
                             </div>
                           </div>
 

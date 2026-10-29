@@ -1,6 +1,6 @@
 import { X, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -53,6 +53,11 @@ export default function ComponentModal({ component, onClose }: Props) {
             </button>
           </div>
           <div className="relative mt-4 flex flex-wrap items-center gap-2">
+            {component.facets.version && (
+              <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
+                {versionLabel(component.facets.version)}
+              </span>
+            )}
             <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
               {tierLabel(component.priceTier)}
             </span>

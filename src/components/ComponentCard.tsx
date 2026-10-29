@@ -1,6 +1,6 @@
 import { Check, X, Plus, Calendar, Cpu, Thermometer } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -33,6 +33,11 @@ export default function ComponentCard({
           <Icon className="h-5 w-5" strokeWidth={2} />
         </span>
         <div className="flex items-center gap-2">
+          {component.facets.version && (
+            <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
+              {versionLabel(component.facets.version)}
+            </span>
+          )}
           <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
             {tierLabel(component.priceTier)}
           </span>

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { X, RotateCcw } from 'lucide-react';
 import { type CategoryMeta, type PCComponent, COMPONENTS } from '@/data/components';
-import { getIcon, tierLabel } from '@/lib/ui';
+import { getIcon, tierLabel, versionLabel } from '@/lib/ui';
 import ComponentCard from './ComponentCard';
 import EmptyState from './EmptyState';
 
@@ -89,7 +89,7 @@ export default function CategorySection({
                     onClick={() => onToggleFilter(category.id, f.key, opt)}
                     className={`chip ${isActive ? 'chip-active' : ''}`}
                   >
-                    {f.key === 'priceTier' ? tierLabel(opt) : opt}
+                    {f.key === 'priceTier' ? tierLabel(opt) : f.key === 'version' ? versionLabel(opt) : opt}
                   </button>
                 );
               })}

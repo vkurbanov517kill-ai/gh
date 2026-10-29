@@ -1,6 +1,6 @@
 import { X, Check, Minus } from 'lucide-react';
 import { type PCComponent, CATEGORIES } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   items: PCComponent[];
@@ -64,6 +64,11 @@ export default function CompareModal({ items, onClose }: Props) {
                         </div>
                       </div>
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        {c.facets.version && (
+                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${versionColor(c.facets.version)}`}>
+                            {versionLabel(c.facets.version)}
+                          </span>
+                        )}
                         <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${tierColor(c.priceTier)}`}>
                           {tierLabel(c.priceTier)}
                         </span>

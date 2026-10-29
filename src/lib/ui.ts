@@ -77,4 +77,26 @@ export function useCaseLabel(u: UseCase): string {
   }
 }
 
+export function versionLabel(v: string): string {
+  switch (v) {
+    case 'desktop':
+      return 'Десктоп';
+    case 'mobile':
+      return 'Мобильная';
+    default:
+      return v;
+  }
+}
+
+export function versionColor(v: string): string {
+  switch (v) {
+    case 'desktop':
+      return 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30';
+    case 'mobile':
+      return 'text-orange-300 bg-orange-500/10 border-orange-500/30';
+    default:
+      return 'text-ink-200 bg-ink-700 border-ink-600';
+  }
+}
+
 
