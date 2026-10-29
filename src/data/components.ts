@@ -432,7 +432,6 @@ export const COMPONENTS: PCComponent[] = [
       { label: 'Шина памяти', value: '384-бит' },
       { label: 'Пропускная способность', value: '1 008 ГБ/с' },
       { label: 'Турбобуст', value: '2.52 ГГц' },
-      { label: 'Пикселей', value: '362,9 ГПикс/с' },
       { label: 'Текселей', value: '1 290 ГТекс/с' },
       { label: 'TDP', value: '450 Вт' },
       { label: 'Кэш L1', value: '128 КБ/SM' },
