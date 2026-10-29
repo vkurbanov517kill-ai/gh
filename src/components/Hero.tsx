@@ -1,4 +1,4 @@
-import { ArrowDown, Sparkles, Layers } from 'lucide-react';
+import { Sparkles, Layers } from 'lucide-react';
 import { CATEGORIES, COMPONENTS } from '@/data/components';
 
 export default function Hero({ onJump }: { onJump: (id: any) => void }) {
@@ -28,10 +28,6 @@ export default function Hero({ onJump }: { onJump: (id: any) => void }) {
             <Layers className="h-4 w-4" />
             Смотреть компоненты
           </button>
-          <a href="#section-cpu" className="btn-ghost">
-            <ArrowDown className="h-4 w-4" />
-            К процессорам
-          </a>
         </div>
       </div>
     </section>
