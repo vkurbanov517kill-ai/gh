@@ -94,6 +94,7 @@ export const CATEGORIES: CategoryMeta[] = [
     icon: 'MonitorPlay',
     accent: 'from-emerald-500/20 to-cyan-500/10',
     filters: [
+      { key: 'series', label: 'Серия', options: ['RTX 50', 'RTX 40', 'RTX 30', 'RX 90', 'RX 70', 'Arc B'] },
       { key: 'brand', label: 'Бренд', options: ['NVIDIA', 'AMD', 'Intel'] },
       { key: 'vram', label: 'Видеопамять', options: ['8 GB', '10 GB', '12 GB', '16 GB', '24 GB', '32 GB'] },
       { key: 'version', label: 'Версия', options: ['desktop', 'mobile'] },
@@ -419,7 +420,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD102 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -454,7 +455,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD103 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -489,7 +490,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD103 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -524,7 +525,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD107 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -559,7 +560,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD106 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -594,7 +595,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 88 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'AD106 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -631,7 +632,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA102 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -666,7 +667,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '24 GB', priceTier: 'flagship', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA102 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -701,7 +702,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'flagship', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '12 GB', priceTier: 'flagship', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA102 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -736,7 +737,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA102 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -771,7 +772,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA104 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -806,7 +807,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA104 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -841,7 +842,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA104 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -876,7 +877,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '12 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA106 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -911,7 +912,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GA106 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -946,7 +947,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'RDNA 3',
     operatingTemp: 'до 110 °C (Hotspot)',
-    facets: { brand: 'AMD', vram: '24 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RX 70", brand: 'AMD', vram: '24 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'Navi 31 (RDNA 3)' },
       { label: 'Техпроцесс', value: 'TSMC N5 + N6' },
@@ -981,7 +982,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'RDNA 3',
     operatingTemp: 'до 110 °C (Hotspot)',
-    facets: { brand: 'AMD', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RX 70", brand: 'AMD', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'Navi 32 (RDNA 3)' },
       { label: 'Техпроцесс', value: 'TSMC N5' },
@@ -1016,7 +1017,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'RDNA 3',
     operatingTemp: 'до 110 °C (Hotspot)',
-    facets: { brand: 'AMD', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RX 70", brand: 'AMD', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'Navi 33 (RDNA 3)' },
       { label: 'Техпроцесс', value: 'TSMC N6 (6 нм)' },
@@ -1053,7 +1054,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'RDNA 4',
     operatingTemp: 'до 110 °C (Hotspot)',
-    facets: { brand: 'AMD', vram: '16 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RX 90", brand: 'AMD', vram: '16 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'Navi 48 (RDNA 4)' },
       { label: 'Техпроцесс', value: 'TSMC N4P (4 нм)' },
@@ -1088,7 +1089,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'RDNA 4',
     operatingTemp: 'до 110 °C (Hotspot)',
-    facets: { brand: 'AMD', vram: '12 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RX 90", brand: 'AMD', vram: '12 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'Navi 48 (RDNA 4)' },
       { label: 'Техпроцесс', value: 'TSMC N4P (4 нм)' },
@@ -1123,7 +1124,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Battlemage',
     operatingTemp: 'до 95 °C (GPU)',
-    facets: { brand: 'Intel', vram: '12 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "Arc B", brand: 'Intel', vram: '12 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'BMG-G21 (Battlemage)' },
       { label: 'Техпроцесс', value: 'TSMC N5 (5 нм)' },
@@ -1160,7 +1161,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 87 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'flagship', version: 'mobile' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '16 GB', priceTier: 'flagship', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'AD103 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -1195,7 +1196,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 87 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'mobile' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '12 GB', priceTier: 'high', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'AD104 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -1230,7 +1231,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 87 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'mobile' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'AD106 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -1265,7 +1266,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ada Lovelace',
     operatingTemp: 'до 87 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
+    facets: { series: "RTX 40", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'AD107 (Ada Lovelace)' },
       { label: 'Техпроцесс', value: 'TSMC 4N (4 нм)' },
@@ -1300,7 +1301,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'mobile' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'GA104 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -1335,7 +1336,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'mobile' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'mid', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'GA104 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -1370,7 +1371,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'GA106 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -1405,7 +1406,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Ampere',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
+    facets: { series: "RTX 30", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'mobile' },
     specs: [
       { label: 'GPU', value: 'GA107 (Ampere)' },
       { label: 'Техпроцесс', value: 'Samsung 8N (8 нм)' },
@@ -2616,7 +2617,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '32 GB', priceTier: 'flagship', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '32 GB', priceTier: 'flagship', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB202 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
@@ -2651,7 +2652,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB203 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
@@ -2686,7 +2687,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB203 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
@@ -2721,7 +2722,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '12 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '12 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB205 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
@@ -2756,7 +2757,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '16 GB', priceTier: 'mid', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB206 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
@@ -2791,7 +2792,7 @@ export const COMPONENTS: PCComponent[] = [
     icon: 'MonitorPlay',
     architecture: 'Blackwell',
     operatingTemp: 'до 90 °C (GPU hotspot)',
-    facets: { brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
+    facets: { series: "RTX 50", brand: 'NVIDIA', vram: '8 GB', priceTier: 'budget', version: 'desktop' },
     specs: [
       { label: 'GPU', value: 'GB206 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
