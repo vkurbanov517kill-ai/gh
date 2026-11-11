@@ -13,6 +13,8 @@ interface Props {
   onSelect: (c: PCComponent) => void;
   onToggleCompare: (id: string) => void;
   compareIds: string[];
+  onAddToBuild?: (component: PCComponent) => void;
+  buildIdForCategory?: string;
 }
 
 export default function CategorySection({
@@ -23,6 +25,8 @@ export default function CategorySection({
   onSelect,
   onToggleCompare,
   compareIds,
+  onAddToBuild,
+  buildIdForCategory,
 }: Props) {
   const Icon = getIcon(category.icon);
 
@@ -122,6 +126,8 @@ export default function CategorySection({
               inCompare={compareIds.includes(c.id)}
               compareDisabled={compareIds.length >= 3}
               onSelect={onSelect}
+              onAddToBuild={onAddToBuild}
+              inBuild={buildIdForCategory === c.id}
             />
           ))}
         </div>

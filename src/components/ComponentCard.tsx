@@ -1,4 +1,4 @@
-import { Check, X, Plus, Calendar, Cpu, Thermometer } from 'lucide-react';
+import { Check, X, Plus, Calendar, Cpu, Thermometer, Wrench } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
@@ -9,6 +9,8 @@ interface Props {
   inCompare: boolean;
   compareDisabled?: boolean;
   onSelect: (c: PCComponent) => void;
+  onAddToBuild?: (component: PCComponent) => void;
+  inBuild?: boolean;
 }
 
 export default function ComponentCard({
@@ -18,6 +20,8 @@ export default function ComponentCard({
   inCompare,
   compareDisabled,
   onSelect,
+  onAddToBuild,
+  inBuild,
 }: Props) {
   const Icon = getIcon(category.icon);
 
@@ -96,6 +100,19 @@ export default function ComponentCard({
 
       {/* Footer: actions */}
       <div className="mt-auto flex items-center justify-end gap-1.5 pt-4">
+        {onAddToBuild && (
+          <button
+            onClick={() => onAddToBuild(component)}
+            title={inBuild ? 'В сборке — нажмите, чтобы убрать' : 'Добавить в сборку'}
+            className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
+              inBuild
+                ? 'border-accent/50 bg-accent/15 text-accent-glow'
+                : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
+            }`
+          >
+            {inBuild ? <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
+          </button>
+        )}
         <button
           onClick={() => onToggleCompare(component.id)}
           disabled={compareDisabled && !inCompare}

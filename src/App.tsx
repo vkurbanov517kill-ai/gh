@@ -1,13 +1,15 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu } from 'lucide-react';
+import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
+import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
 import ComponentCard from '@/components/ComponentCard';
 import ComponentModal from '@/components/ComponentModal';
 import ComparisonTray from '@/components/ComparisonTray';
 import CompareModal from '@/components/CompareModal';
 import CategorySection from '@/components/CategorySection';
+import BuildCheckerModal from '@/components/BuildCheckerModal';
 
 export default function App() {
   const [query, setQuery] = useState('');
@@ -17,6 +19,8 @@ export default function App() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [showCompare, setShowCompare] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
+  const [showBuild, setShowBuild] = useState(false);
+  const [build, setBuild] = useState<BuildSelection>({});
 
   const toggleFilter = useCallback((category: ComponentCategory, key: string, value: string) => {
     setFilters((prev) => {
@@ -46,6 +50,39 @@ export default function App() {
       return [...prev, id];
     });
   }, []);
+
+  const setBuildPart = useCallback((category: ComponentCategory, component: PCComponent | undefined) => {
+    setBuild((prev) => {
+      const next = { ...prev };
+      if (component) next[category] = component;
+      else delete next[category];
+      return next;
+    });
+  }, []);
+
+  const clearBuildPart = useCallback((category: ComponentCategory) => {
+    setBuild((prev) => {
+      const next = { ...prev };
+      delete next[category];
+      return next;
+    });
+  }, []);
+
+  const clearBuildAll = useCallback(() => setBuild({}), []);
+
+  const toggleAddToBuild = useCallback((component: PCComponent) => {
+    setBuild((prev) => {
+      const next = { ...prev };
+      if (prev[component.category]?.id === component.id) {
+        delete next[component.category];
+      } else {
+        next[component.category] = component;
+      }
+      return next;
+    });
+  }, []);
+
+  const buildFilled = Object.values(build).filter(Boolean).length;
 
   const compareItems = useMemo(
     () => compareIds.map((id) => COMPONENTS.find((c) => c.id === id)).filter(Boolean) as PCComponent[],
@@ -130,6 +167,19 @@ export default function App() {
               </kbd>
             </button>
             <button
+              onClick={() => setShowBuild(true)}
+              className="relative grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-accent/40 hover:text-accent-glow"
+              aria-label="Проверка совместимости"
+              title="Проверка совместимости сборки"
+            >
+              <Wrench className="h-4 w-4" />
+              {buildFilled > 0 && (
+                <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-ink-950">
+                  {buildFilled}
+                </span>
+              )}
+            </button>
+            <button
               onClick={() => compareIds.length > 0 && setShowCompare(true)}
               disabled={compareIds.length === 0}
               className="relative grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 disabled:opacity-40"
@@ -185,6 +235,8 @@ export default function App() {
               onSelect={setSelected}
               onToggleCompare={toggleCompare}
               compareIds={compareIds}
+              onAddToBuild={toggleAddToBuild}
+              buildIdForCategory={build[cat.id]?.id}
             />
           ))}
         </div>
@@ -211,10 +263,27 @@ export default function App() {
         onClear={() => setCompareIds([])}
       />
 
-      {selected && <ComponentModal component={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <ComponentModal
+          component={selected}
+          onClose={() => setSelected(null)}
+          onAddToBuild={toggleAddToBuild}
+          inBuild={!!build[selected.category] && build[selected.category]!.id === selected.id}
+        />
+      )}}
 
       {showCompare && (
         <CompareModal items={compareItems} onClose={() => setShowCompare(false)} />
+      )}
+
+      {showBuild && (
+        <BuildCheckerModal
+          build={build}
+          onClose={() => setShowBuild(false)}
+          onSetPart={setBuildPart}
+          onClearPart={clearBuildPart}
+          onClearAll={clearBuildAll}
+        />
       )}
 
       {/* Global search overlay */}

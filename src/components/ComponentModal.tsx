@@ -1,10 +1,12 @@
-import { X, Cpu, Thermometer } from 'lucide-react';
+import { X, Cpu, Thermometer, Wrench, Check } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
   onClose: () => void;
+  onAddToBuild?: (component: PCComponent) => void;
+  inBuild?: boolean;
 }
 
 const useCaseColors: Record<UseCase, string> = {
@@ -16,7 +18,7 @@ const useCaseColors: Record<UseCase, string> = {
   Creator: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
 };
 
-export default function ComponentModal({ component, onClose }: Props) {
+export default function ComponentModal({ component, onClose, onAddToBuild, inBuild }: Props) {
   const category = CATEGORIES.find((c) => c.id === component.category)!;
   const Icon = getIcon(category.icon);
 
@@ -97,6 +99,26 @@ export default function ComponentModal({ component, onClose }: Props) {
             ))}
           </dl>
         </div>
+
+        {/* Footer: add to build */}
+        {onAddToBuild && (
+          <div className="flex items-center justify-between border-t border-ink-700 px-6 py-4">
+            <span className="text-xs text-ink-400">
+              {inBuild ? 'Добавлен в сборку' : 'Добавить в сборку для проверки совместимости'}
+            </span>
+            <button
+              onClick={() => onAddToBuild(component)}
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
+                inBuild
+                  ? 'border border-accent/50 bg-accent/15 text-accent-glow'
+                  : 'btn-primary'
+              }`}
+            >
+              {inBuild ? <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
+              {inBuild ? 'В сборке' : 'В сборку'}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
