@@ -1,6 +1,6 @@
 import { X, Check, Minus } from 'lucide-react';
 import { type PCComponent, CATEGORIES } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, getUseCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   items: PCComponent[];
@@ -137,7 +137,7 @@ export default function CompareModal({ items, onClose }: Props) {
                     <div className="flex flex-wrap gap-1.5">
                       {c.useCases.map((u) => (
                         <span key={u} className="chip pointer-events-none text-[10px]">
-                          {useCaseLabel(u)}
+                          {getUseCaseLabel(u)}
                         </span>
                       ))}
                     </div>

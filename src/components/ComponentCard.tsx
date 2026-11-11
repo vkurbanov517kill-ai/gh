@@ -1,6 +1,6 @@
-import { Check, X, Plus, Calendar, Cpu, Thermometer, Wrench } from 'lucide-react';
+import { Check, Plus, Calendar, Cpu, Thermometer, Wrench } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, getUseCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -93,7 +93,7 @@ export default function ComponentCard({
       <div className="mt-3 flex flex-wrap gap-1.5">
         {component.useCases.slice(0, 3).map((u) => (
           <span key={u} className="chip pointer-events-none text-[10px]">
-            {useCaseLabel(u)}
+            {getUseCaseLabel(u)}
           </span>
         ))}
       </div>

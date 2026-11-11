@@ -58,7 +58,7 @@ export function tierColor(tier: string): string {
   }
 }
 
-export function useCaseLabel(u: UseCase): string {
+export function getUseCaseLabel(u: UseCase): string {
   switch (u) {
     case 'Gaming':
       return 'Игры';

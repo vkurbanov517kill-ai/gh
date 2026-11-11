@@ -1,8 +1,0 @@
-{
-  "assets": {
-    "maxAge": 86400,
-    "immutable": true,
-    "html": "must-revalidate"
-  },
-  "note": "Cache lifetime: 1 day for assets, HTML always revalidated"
-}

@@ -4,7 +4,6 @@ import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
-import ComponentCard from '@/components/ComponentCard';
 import ComponentModal from '@/components/ComponentModal';
 import ComparisonTray from '@/components/ComparisonTray';
 import CompareModal from '@/components/CompareModal';
@@ -13,7 +12,6 @@ import BuildCheckerModal from '@/components/BuildCheckerModal';
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ComponentCategory | 'all'>('all');
   const [filters, setFilters] = useState<Record<string, Set<string>>>({});
   const [selected, setSelected] = useState<PCComponent | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -114,7 +112,6 @@ export default function App() {
   }, [query]);
 
   const scrollToCategory = (id: ComponentCategory) => {
-    setActiveCategory('all');
     setShowSearch(false);
     requestAnimationFrame(() => {
       document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -129,10 +126,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-ink-800/80 bg-ink-950/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
           <button
-            onClick={() => {
-              setActiveCategory('all');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2.5"
           >
             <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent-glow shadow-glow">
