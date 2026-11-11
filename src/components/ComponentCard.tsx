@@ -110,7 +110,7 @@ export default function ComponentCard({
                 : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
             }`
           >
-            {inBuild ? <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
+            {inBuild  <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
           </button>
         )}
         <button
