@@ -98,5 +98,3 @@ export function versionColor(v: string): string {
       return 'text-ink-200 bg-ink-700 border-ink-600';
   }
 }
-
-
