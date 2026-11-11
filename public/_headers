@@ -1,0 +1,8 @@
+/assets/*
+  Cache-Control: public, max-age=86400, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=86400, immutable
