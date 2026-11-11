@@ -270,7 +270,7 @@ export default function App() {
           onAddToBuild={toggleAddToBuild}
           inBuild={!!build[selected.category] && build[selected.category]!.id === selected.id}
         />
-      )}}
+      )}
 
       {showCompare && (
         <CompareModal items={compareItems} onClose={() => setShowCompare(false)} />

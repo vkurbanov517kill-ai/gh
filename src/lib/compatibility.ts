@@ -216,7 +216,7 @@ export function checkCompatibility(build: BuildSelection): CheckResult[] {
   // Cooler height ↔ Case (if we can get cooler height and case max cooler height)
   if (cooler && caseComp) {
     const coolerHeight = specValue(cooler, 'Высота');
-    const caseMaxCooler = specValue(caseComp, 'Макс. высота кулера');
+    const caseMaxCooler = specValue(caseComp, 'Высота кулера CPU');
     if (coolerHeight && caseMaxCooler) {
       const ch = parseInt(coolerHeight.match(/(\d+)/)?.[1] ?? '', 10);
       const cm = parseInt(caseMaxCooler.match(/(\d+)/)?.[1] ?? '', 10);
@@ -230,10 +230,10 @@ export function checkCompatibility(build: BuildSelection): CheckResult[] {
     }
   }
 
-  // GPU length ↔ Case (if we can get GPU length and case max GPU length)
+  // GPU length ↔ Case max GPU length
   if (gpu && caseComp) {
     const gpuLength = specValue(gpu, 'Длина');
-    const caseMaxGpu = specValue(caseComp, 'Макс. длина видеокарты');
+    const caseMaxGpu = specValue(caseComp, 'Длина видеокарты');
     if (gpuLength && caseMaxGpu) {
       const gl = parseInt(gpuLength.match(/(\d+)/)?.[1] ?? '', 10);
       const cm = parseInt(caseMaxGpu.match(/(\d+)/)?.[1] ?? '', 10);

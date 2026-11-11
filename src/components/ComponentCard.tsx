@@ -108,7 +108,7 @@ export default function ComponentCard({
               inBuild
                 ? 'border-accent/50 bg-accent/15 text-accent-glow'
                 : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
-            }`
+            }`}
           >
             {inBuild ? <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
           </button>
