@@ -689,7 +689,7 @@ export const COMPONENTS: PCComponent[] = [
   {
     id: 'gpu-4060ti',
     category: 'gpu',
-    name: 'GeForce RTX 4060 Ti 8/16 ГБ',
+    name: 'GeForce RTX 4060 Ti',
     brand: 'NVIDIA',
     priceTier: 'mid',
     priceLow: 379,
