@@ -245,9 +245,6 @@ export default function App() {
         <footer className="mt-24 border-t border-ink-800 pt-10 text-center">
           <div className="flex items-center justify-center gap-2 text-sm text-ink-400">
             <SlidersHorizontal className="h-4 w-4" />
-            <span>
-              Справочные данные по {COMPONENTS.length} компонентам в {CATEGORIES.length} категориях.
-            </span>
           </div>
           <p className="mx-auto mt-3 max-w-md text-xs text-ink-500">
             Характеристики — примерные данные для справочного выбора. Цены — ориентировочные диапазоны и могут
