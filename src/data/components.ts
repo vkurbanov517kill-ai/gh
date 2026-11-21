@@ -57,9 +57,9 @@ export interface FilterDef {
 
 export const PRICE_TIERS: { id: PriceTier; label: string; color: string }[] = [
   { id: 'budget', label: 'Бюджет', color: 'text-emerald-300' },
-  { id: 'mid', label: 'Среднебюджетный', color: 'text-sky-300' },
-  { id: 'high', label: 'Суб-флагман', color: 'text-violet-300' },
-  { id: 'flagship', label: 'Флагман', color: 'text-amber-300' },
+  { id: 'mid', label: 'Мид', color: 'text-hl-sky' },
+  { id: 'high', label: 'Пред-топ', color: 'text-hl-violet' },
+  { id: 'flagship', label: 'Топ', color: 'text-hl-amber' },
 ];
 
 // Mapping of use-case tags (kept English internally as IDs) to Russian display labels.

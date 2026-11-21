@@ -13,9 +13,9 @@ interface Props {
 }
 
 const STATUS_META: Record<CheckStatus, { icon: typeof Check; color: string; bg: string; border: string; label: string }> = {
-  ok: { icon: Check, color: 'text-emerald-300', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', label: 'Совместимо' },
-  warn: { icon: AlertTriangle, color: 'text-amber-300', bg: 'bg-amber-500/10', border: 'border-amber-500/30', label: 'Внимание' },
-  error: { icon: AlertCircle, color: 'text-rose-300', bg: 'bg-rose-500/10', border: 'border-rose-500/30', label: 'Несовместимо' },
+  ok: { icon: Check, color: 'text-hl-emerald', bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', label: 'Совместимо' },
+  warn: { icon: AlertTriangle, color: 'text-hl-amber', bg: 'bg-amber-500/10', border: 'border-amber-500/30', label: 'Внимание' },
+  error: { icon: AlertCircle, color: 'text-hl-rose', bg: 'bg-rose-500/10', border: 'border-rose-500/30', label: 'Несовместимо' },
 };
 
 export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPart, onClearAll }: Props) {
