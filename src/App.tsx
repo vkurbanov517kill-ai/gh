@@ -154,20 +154,7 @@ export default function App() {
               </button>
             ))}
           </nav>
-const [isLight, setIsLight] = React.useState(() => {
-  return localStorage.getItem('theme') === 'light';
-});
 
-React.useEffect(() => {
-  const root = document.documentElement;
-  if (isLight) {
-    root.classList.add('light-theme');
-    localStorage.setItem('theme', 'light');
-  } else {
-    root.classList.remove('light-theme');
-    localStorage.setItem('theme', 'dark');
-  }
-}, [isLight]);
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => setShowSearch(true)}
