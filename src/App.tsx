@@ -371,6 +371,12 @@ React.useEffect(() => {
 
       {/* Keyboard shortcut for search */}
       <KeyboardShortcuts onOpenSearch={() => setShowSearch(true)} />
+       <button
+        onClick={() => setIsLight(!isLight)}
+        className="fixed bottom-5 right-5 z-50 px-4 py-2 rounded-full bg-zinc-800 text-white border border-zinc-600 shadow-lg text-sm font-medium cursor-pointer"
+      >
+        {isLight ? '🌙 Темная' : '☀️ Светлая'}
+      </button>
     </div>
   );
 }
