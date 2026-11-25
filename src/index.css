@@ -9,7 +9,7 @@
 html {
   scroll-behavior: auto !important 
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;;
+text-rendering: optimizeLegibility;;
 }
 
 body {
