@@ -10,12 +10,12 @@ interface Props {
 }
 
 const useCaseColors: Record<UseCase, string> = {
-  Gaming: 'text-hl-cyan bg-cyan-500/10 border-cyan-500/30',
-  Workstation: 'text-hl-violet bg-violet-500/10 border-violet-500/30',
-  Budget: 'text-hl-emerald bg-emerald-500/10 border-emerald-500/30',
-  Flagship: 'text-hl-amber bg-amber-500/10 border-amber-500/30',
-  Streaming: 'text-hl-rose bg-rose-500/10 border-rose-500/30',
-  Creator: 'text-hl-sky bg-sky-500/10 border-sky-500/30',
+  Gaming: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
+  Workstation: 'text-violet-300 bg-violet-500/10 border-violet-500/30',
+  Budget: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
+  Flagship: 'text-amber-300 bg-amber-500/10 border-amber-500/30',
+  Streaming: 'text-rose-300 bg-rose-500/10 border-rose-500/30',
+  Creator: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
 };
 
 export default function ComponentModal({ component, onClose, onAddToBuild, inBuild }: Props) {
