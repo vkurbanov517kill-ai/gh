@@ -33,11 +33,11 @@ export function tierLabel(tier: string): string {
     case 'budget':
       return 'Бюджет';
     case 'mid':
-      return 'Среднебюджетный';
+      return 'Мид';
     case 'high':
-      return 'Суб-флагман';
+      return 'Пред-топ';
     case 'flagship':
-      return 'Флагман';
+      return 'Топ';
     default:
       return tier;
   }
@@ -67,7 +67,7 @@ export function useCaseLabel(u: UseCase): string {
     case 'Budget':
       return 'Бюджет';
     case 'Flagship':
-      return 'Флагман';
+      return 'Топ';
     case 'Streaming':
       return 'Стриминг';
     case 'Creator':
