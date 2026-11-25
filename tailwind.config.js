@@ -9,8 +9,8 @@ export default {
       },
       colors: {
         ink: {
-          950: 'rgb(var(--ink-950) / <alpha-value>)',
-          900: 'rgb(var(--ink-900) / <alpha-value>)',
+          950: '#07090d',
+          900: '#0a0d13',
           850: 'rgb(var(--ink-850) / <alpha-value>)',
           800: 'rgb(var(--ink-800) / <alpha-value>)',
           750: 'rgb(var(--ink-750) / <alpha-value>)',
