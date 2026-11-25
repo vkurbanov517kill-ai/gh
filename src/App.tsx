@@ -46,7 +46,6 @@ React.useEffect(() => {
       return next;
     });
   }, []);
-
   const clearFilters = useCallback((category: ComponentCategory) => {
     setFilters((prev) => {
       const next = { ...prev };
