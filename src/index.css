@@ -9,6 +9,12 @@ html.light-theme{
   color-scheme: light;
   filter: invert(1) hue-rotate(180deg);
 }
+html.light-theme img,
+html.light-theme video,
+html.light-theme picture,
+html.light-theme svg {
+  filter: invert(1) hue-rotate(180deg);
+}
 html {
   scroll-behavior: auto !important;
   -webkit-font-smoothing: antialiased;
