@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, Sun, Moon, GitCompareArrows, Cpu, Wrench } from 'lucide-react';
+import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
@@ -21,16 +21,6 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false);
   const [showBuild, setShowBuild] = useState(false);
   const [build, setBuild] = useState<BuildSelection>({});
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = localStorage.getItem('wikipc-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('light', theme === 'light');
-    localStorage.setItem('wikipc-theme', theme);
-  }, [theme]);
 
   const toggleFilter = useCallback((category: ComponentCategory, key: string, value: string) => {
     setFilters((prev) => {
@@ -124,10 +114,10 @@ export default function App() {
   }, [query]);
 
   const scrollToCategory = (id: ComponentCategory) => {
-    setActiveCategory(id);
+    setActiveCategory('all');
     setShowSearch(false);
     requestAnimationFrame(() => {
-      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -177,14 +167,6 @@ export default function App() {
               </kbd>
             </button>
             <button
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100"
-              aria-label="Переключить тему"
-              title={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <button
               onClick={() => setShowBuild(true)}
               className="relative grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-accent/40 hover:text-accent-glow"
               aria-label="Проверка совместимости"
@@ -217,42 +199,6 @@ export default function App() {
       <main className="mx-auto max-w-7xl px-4 pb-32 pt-6 sm:px-6 lg:px-8">
         <Hero onJump={scrollToCategory} />
 
-        {/* Category tabs */}
-        <div className="no-scrollbar sticky top-16 z-30 -mx-4 mt-8 overflow-x-auto border-y border-ink-800/80 bg-ink-950/80 px-4 py-2.5 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border">
-          <div className="flex min-w-max items-center gap-1.5">
-            <button
-              onClick={() => setActiveCategory('all')}
-              className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                activeCategory === 'all'
-                  ? 'bg-accent/15 text-accent-glow ring-1 ring-accent/40'
-                  : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100'
-              }`}
-            >
-              Все ({COMPONENTS.length})
-            </button>
-            {CATEGORIES.map((cat) => {
-              const count = COMPONENTS.filter((c) => c.category === cat.id).length;
-              const active = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                    active
-                      ? 'bg-accent/15 text-accent-glow ring-1 ring-accent/40'
-                      : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100'
-                  }`}
-                >
-                  {cat.label}
-                  <span className={`rounded-full px-1.5 text-[10px] font-semibold ${active ? 'bg-accent/20 text-accent-glow' : 'bg-ink-800 text-ink-400'}`}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Category quick-nav */}
         <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORIES.map((cat) => {
@@ -279,7 +225,7 @@ export default function App() {
 
         {/* Component sections */}
         <div className="mt-16 space-y-20">
-          {CATEGORIES.filter((cat) => activeCategory === 'all' || activeCategory === cat.id).map((cat) => (
+          {CATEGORIES.map((cat) => (
             <CategorySection
               key={cat.id}
               category={cat}
