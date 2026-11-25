@@ -5,7 +5,9 @@
 :root {
   color-scheme: light;
 }
-
+.dark {
+  color-scheme: dark;
+}
 html {
   scroll-behavior: auto !important;
   -webkit-font-smoothing: antialiased;
