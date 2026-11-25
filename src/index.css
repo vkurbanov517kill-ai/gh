@@ -5,6 +5,10 @@
 :root {
  color-scheme: dark;
 }
+html.light-theme {
+  color-scheme: light;
+  filter: invert(1) hue-rotate(180deg);
+}
 html {
   scroll-behavior: auto !important;
   -webkit-font-smoothing: antialiased;
