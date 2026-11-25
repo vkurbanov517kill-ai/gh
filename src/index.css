@@ -2,19 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme variables. Default: dark. */
 :root {
+  --ink-950: 7 9 13;
+  --ink-900: 10 13 19;
+  --ink-850: 13 17 24;
+  --ink-800: 17 22 32;
+  --ink-750: 22 28 40;
+  --ink-700: 27 34 48;
+  --ink-600: 39 48 63;
+  --ink-500: 58 69 84;
+  --ink-400: 91 102 117;
+  --ink-300: 136 147 163;
+  --ink-200: 179 188 201;
+  --ink-100: 221 227 236;
+  --ink-50: 243 246 250;
+  --accent: 34 211 238;
+  --accent-glow: 103 232 249;
+  --accent-deep: 8 145 178;
+  --accent-dark: 21 94 117;
+  --hl-cyan: 103 232 249;
+  --hl-emerald: 110 231 183;
+  --hl-sky: 125 211 252;
+  --hl-violet: 196 181 253;
+  --hl-amber: 252 211 77;
+  --hl-rose: 253 164 175;
+  --hl-orange: 253 186 116;
   color-scheme: dark;
 }
 
+/* Light theme. Dark remains default; .light switches palette. */
+html.light {
+  --ink-950: 236 240 246;
+  --ink-900: 241 244 249;
+  --ink-850: 255 255 255;
+  --ink-800: 240 243 248;
+  --ink-750: 233 237 243;
+  --ink-700: 216 223 232;
+  --ink-600: 178 188 200;
+  --ink-500: 138 150 165;
+  --ink-400: 106 118 134;
+  --ink-300: 82 95 112;
+  --ink-200: 60 72 88;
+  --ink-100: 38 48 62;
+  --ink-50: 18 26 38;
+  --accent: 8 145 178;
+  --accent-glow: 14 116 144;
+  --accent-deep: 21 132 160;
+  --accent-dark: 8 116 142;
+  --hl-cyan: 8 145 178;
+  --hl-emerald: 4 120 87;
+  --hl-sky: 2 132 199;
+  --hl-violet: 109 40 217;
+  --hl-amber: 180 83 9;
+  --hl-rose: 190 24 93;
+  --hl-orange: 194 65 12;
+  color-scheme: light;
+}
+
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: #07090d;
-  color: #dde3ec;
+  background-color: rgb(var(--ink-950));
+  color: rgb(var(--ink-100));
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
   overflow-x: hidden;
@@ -27,9 +81,9 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px circle at 15% -10%, rgba(34, 211, 238, 0.08), transparent 45%),
-    radial-gradient(800px circle at 90% 5%, rgba(8, 145, 178, 0.07), transparent 40%),
-    linear-gradient(180deg, #07090d 0%, #0a0d13 100%);
+    radial-gradient(900px circle at 15% -10%, rgba(var(--accent), 0.08), transparent 45%),
+    radial-gradient(800px circle at 90% 5%, rgba(var(--accent-deep), 0.07), transparent 40%),
+    linear-gradient(180deg, rgb(var(--ink-950)) 0%, rgb(var(--ink-900)) 100%);
 }
 
 .app-backdrop::before {
@@ -37,8 +91,8 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgba(var(--ink-600), 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--ink-600), 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
@@ -49,42 +103,63 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0d13;
+  background: rgb(var(--ink-900));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b2230;
+  background: rgb(var(--ink-700));
   border-radius: 8px;
-  border: 2px solid #0a0d13;
+  border: 2px solid rgb(var(--ink-900));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #27303f;
+  background: rgb(var(--ink-600));
 }
 
 @layer components {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200 cursor-pointer select-none;
-    border-color: theme('colors.ink.600');
-    background-color: theme('colors.ink.800');
-    color: theme('colors.ink.200');
+    border-color: rgb(var(--ink-600));
+    background-color: rgb(var(--ink-800));
+    color: rgb(var(--ink-200));
   }
   .chip:hover {
-    border-color: theme('colors.ink.500');
-    color: theme('colors.ink.100');
+    border-color: rgb(var(--ink-500));
+    color: rgb(var(--ink-100));
   }
   .chip-active {
-    border-color: theme('colors.accent.DEFAULT');
-    background-color: rgba(34, 211, 238, 0.12);
-    color: theme('colors.accent.glow');
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 0 18px -6px rgba(34, 211, 238, 0.5);
+    border-color: rgb(var(--accent));
+    background-color: rgba(var(--accent), 0.12);
+    color: rgb(var(--accent-glow));
+    box-shadow: 0 0 0 1px rgba(var(--accent), 0.3), 0 0 18px -6px rgba(var(--accent), 0.5);
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-ink-200 transition-colors duration-200 hover:bg-ink-800 hover:text-ink-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200;
+    color: rgb(var(--ink-200));
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--ink-800));
+    color: rgb(var(--ink-50));
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent-glow transition-all duration-200 hover:bg-accent/20 hover:shadow-glow;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200;
+    border-color: rgba(var(--accent), 0.4);
+    background-color: rgba(var(--accent), 0.1);
+    color: rgb(var(--accent-glow));
+  }
+  .btn-primary:hover {
+    background-color: rgba(var(--accent), 0.2);
+    box-shadow: 0 0 0 1px rgba(var(--accent), 0.35), 0 8px 30px -8px rgba(var(--accent), 0.45);
   }
   .surface {
-    @apply rounded-2xl border border-ink-700 bg-ink-850/80 backdrop-blur-sm;
+    @apply rounded-2xl border backdrop-blur-sm;
+    border-color: rgb(var(--ink-700));
+    background-color: rgba(var(--ink-850), 0.8);
   }
 }
 

@@ -33,11 +33,11 @@ export function tierLabel(tier: string): string {
     case 'budget':
       return 'Бюджет';
     case 'mid':
-      return 'Среднебюджетный';
+      return 'Мид';
     case 'high':
-      return 'Суб-флагман';
+      return 'Пред-топ';
     case 'flagship':
-      return 'Флагман';
+      return 'Топ';
     default:
       return tier;
   }
@@ -46,13 +46,13 @@ export function tierLabel(tier: string): string {
 export function tierColor(tier: string): string {
   switch (tier) {
     case 'budget':
-      return 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30';
+      return 'text-hl-emerald bg-emerald-500/10 border-emerald-500/30';
     case 'mid':
-      return 'text-sky-300 bg-sky-500/10 border-sky-500/30';
+      return 'text-hl-sky bg-sky-500/10 border-sky-500/30';
     case 'high':
-      return 'text-violet-300 bg-violet-500/10 border-violet-500/30';
+      return 'text-hl-violet bg-violet-500/10 border-violet-500/30';
     case 'flagship':
-      return 'text-amber-300 bg-amber-500/10 border-amber-500/30';
+      return 'text-hl-amber bg-amber-500/10 border-amber-500/30';
     default:
       return 'text-ink-200 bg-ink-700 border-ink-600';
   }
@@ -91,9 +91,9 @@ export function versionLabel(v: string): string {
 export function versionColor(v: string): string {
   switch (v) {
     case 'desktop':
-      return 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30';
+      return 'text-hl-cyan bg-cyan-500/10 border-cyan-500/30';
     case 'mobile':
-      return 'text-orange-300 bg-orange-500/10 border-orange-500/30';
+      return 'text-hl-orange bg-orange-500/10 border-orange-500/30';
     default:
       return 'text-ink-200 bg-ink-700 border-ink-600';
   }
