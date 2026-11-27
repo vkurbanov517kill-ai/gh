@@ -117,7 +117,7 @@ export default function App() {
     setActiveCategory('all');
     setShowSearch(false);
     requestAnimationFrame(() => {
-      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
   };
 
