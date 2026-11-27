@@ -29,23 +29,10 @@ export default function App() {
       if (current.has(value)) current.delete(value);
       else current.add(value);
       const next = { ...prev, [catKey]: current };
-      const [isLight, setIsLight] = React.useState(() => {
-  return localStorage.getItem('theme') === 'light';
-});
-
-React.useEffect(() => {
-  const root = document.documentElement;
-  if (isLight) {
-    root.classList.add('light-theme');
-    localStorage.setItem('theme', 'light');
-  } else {
-    root.classList.remove('light-theme');
-    localStorage.setItem('theme', 'dark');
-  }
-}, [isLight]);
       return next;
     });
   }, []);
+
   const clearFilters = useCallback((category: ComponentCategory) => {
     setFilters((prev) => {
       const next = { ...prev };
@@ -130,7 +117,7 @@ React.useEffect(() => {
     setActiveCategory('all');
     setShowSearch(false);
     requestAnimationFrame(() => {
-      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 

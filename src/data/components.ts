@@ -38,6 +38,7 @@ export interface PCComponent {
   facets: Record<string, string>;
   icon: string; // lucide-react icon name
 }
+
 export interface CategoryMeta {
   id: ComponentCategory;
   label: string;
@@ -53,21 +54,24 @@ export interface FilterDef {
   label: string;
   options: string[];
 }
+
 export const PRICE_TIERS: { id: PriceTier; label: string; color: string }[] = [
   { id: 'budget', label: 'Бюджет', color: 'text-emerald-300' },
-  { id: 'mid', label: 'Мид', color: 'text-sky-300' },
-  { id: 'high', label: 'Пред-топ', color: 'text-violet-300' },
-  { id: 'flagship', label: 'Топ', color: 'text-amber-300' },
+  { id: 'mid', label: 'Среднебюджетный', color: 'text-sky-300' },
+  { id: 'high', label: 'Суб-флагман', color: 'text-violet-300' },
+  { id: 'flagship', label: 'Флагман', color: 'text-amber-300' },
 ];
+
 // Mapping of use-case tags (kept English internally as IDs) to Russian display labels.
 export const USE_CASE_LABELS: Record<UseCase, string> = {
   Gaming: 'Игры',
   Workstation: 'Рабочая станция',
   Budget: 'Бюджет',
-  Flagship: 'Топ',
+  Flagship: 'Флагман',
   Streaming: 'Стриминг',
   Creator: 'Контент',
 };
+
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'cpu',
