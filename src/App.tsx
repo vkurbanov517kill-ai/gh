@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench } from 'lucide-react';
+import { Search, X, SlidersHorizontal,  Cpu, Wrench } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
