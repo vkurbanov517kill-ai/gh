@@ -38,7 +38,6 @@ export interface PCComponent {
   facets: Record<string, string>;
   icon: string; // lucide-react icon name
 }
-
 export interface CategoryMeta {
   id: ComponentCategory;
   label: string;
@@ -54,9 +53,6 @@ export interface FilterDef {
   label: string;
   options: string[];
 }
-
-
-
 // Mapping of use-case tags (kept English internally as IDs) to Russian display labels.
 export const USE_CASE_LABELS: Record<UseCase, string> = {
   Gaming: 'Игры',
@@ -66,7 +62,6 @@ export const USE_CASE_LABELS: Record<UseCase, string> = {
   Streaming: 'Стриминг',
   Creator: 'Контент',
 };
-
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'cpu',
