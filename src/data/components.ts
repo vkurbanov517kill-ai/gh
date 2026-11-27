@@ -3784,7 +3784,7 @@ export const COMPONENTS: PCComponent[] = [
     operatingTemp: 'до 90 °C (GPU hotspot)',
     facets: { series: "RTX 50", brand: 'NVIDIA', vram: '16 GB', priceTier: 'high', version: 'desktop' },
     specs: [
-      { label: 'GPU', value: 'GB203 (Blackwell)' },
+      { label:'GPU', value: 'GB203 (Blackwell)' },
       { label: 'Техпроцесс', value: 'TSMC 4NP (4 нм)' },
       { label: 'Площадь кристалла', value: '378 мм²' },
       { label: 'Транзисторов', value: '45,1 млрд' },
