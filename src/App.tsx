@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench } from 'lucide-react';
+import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
@@ -21,6 +21,19 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false);
   const [showBuild, setShowBuild] = useState(false);
   const [build, setBuild] = useState<BuildSelection>({});
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', theme === 'light');
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const toggleFilter = useCallback((category: ComponentCategory, key: string, value: string) => {
     setFilters((prev) => {
@@ -178,6 +191,14 @@ export default function App() {
                   {buildFilled}
                 </span>
               )}
+            </button>
+            <button
+              onClick={toggleTheme}
+              className="grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-accent/40 hover:text-accent-glow"
+              aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+              title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               onClick={() => compareIds.length > 0 && setShowCompare(true)}

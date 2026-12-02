@@ -14,6 +14,11 @@
 - JSX + Tailwind CSS for styling; Lucide React for icons (per `.bolt/prompt`).
 - No external UI/icon packages to be added unless explicitly requested.
 - Google Fonts are referenced in the CSP, indicating fonts may be loaded from Google Fonts.
+- Custom color palette named `ink` (token-based, used throughout components).
+- **Dual theme system** (dark default + light) via CSS variables toggled by `.light` class on root element; avoids restyling hundreds of classes.
+- Theme toggle button in header (sun/moon Lucide icons) alongside search and compare buttons; instant full-site switch.
+- Theme preference persisted across sessions (localStorage); dark is default on first visit.
+- Colored badges (price categories, "Десктоп/Мобильная" labels) use `dark:` variants to stay readable in both themes.
 
 ## Decisions, constraints & rationale
 
@@ -25,14 +30,15 @@
   - `connect-src 'self'` — no external API calls
   - `object-src 'none'` — no plugins
   - `base-uri 'self'` — prevents base URL hijacking
-- `frame-ancestors` removed from CSP — this directive is ignored when delivered via meta tag and causes a console warning. Other directives remain effective.
-- `https://bolt.new` added to `script-src` because the Bolt badge script (`https://bolt.new/badge.js`) is a platform service script required for site operation; blocking it caused a CSP violation.
+- `frame-ancestors` removed from CSP — ignored via meta tag, causes console warning.
+- `https://bolt.new` in `script-src` for required Bolt badge script.
 - If external API calls or analytics are added later, CSP `connect-src` must be updated.
 - Import path alias `@/` maps to `src/` (per `.bolt/prompt`).
+- Theme switching implemented through CSS variables + root class rather than Tailwind `dark:` everywhere — minimizes changes across existing components.
 
 ## Open questions & assumptions
 
 - No backend API URL defined yet; `connect-src` may need adjustment when API endpoints are introduced.
 - If inline scripts/styles are required by a future dependency, CSP will need `'unsafe-inline'` or nonces/hashes added.
 - No analytics or third-party services currently planned; CSP restricts them.
-- `frame-ancestors` protection (clickjacking) is not enforced via meta-tag CSP; if needed, must be set via HTTP response header on the hosting server.
+- `frame-ancestors` protection (clickjacking) not enforced via meta-tag CSP; needs HTTP response header on hosting server.

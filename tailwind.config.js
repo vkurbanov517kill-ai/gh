@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
@@ -9,25 +10,25 @@ export default {
       },
       colors: {
         ink: {
-          950: '#07090d',
-          900: '#0a0d13',
-          850: '#0d1118',
-          800: '#111620',
-          750: '#161c28',
-          700: '#1b2230',
-          600: '#27303f',
-          500: '#3a4554',
-          400: '#5b6675',
-          300: '#8893a3',
-          200: '#b3bcc9',
-          100: '#dde3ec',
-          50: '#f3f6fa',
+          950: 'rgb(var(--ink-950) / <alpha-value>)',
+          900: 'rgb(var(--ink-900) / <alpha-value>)',
+          850: 'rgb(var(--ink-850) / <alpha-value>)',
+          800: 'rgb(var(--ink-800) / <alpha-value>)',
+          750: 'rgb(var(--ink-750) / <alpha-value>)',
+          700: 'rgb(var(--ink-700) / <alpha-value>)',
+          600: 'rgb(var(--ink-600) / <alpha-value>)',
+          500: 'rgb(var(--ink-500) / <alpha-value>)',
+          400: 'rgb(var(--ink-400) / <alpha-value>)',
+          300: 'rgb(var(--ink-300) / <alpha-value>)',
+          200: 'rgb(var(--ink-200) / <alpha-value>)',
+          100: 'rgb(var(--ink-100) / <alpha-value>)',
+          50: 'rgb(var(--ink-50) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#22d3ee',
-          glow: '#67e8f9',
-          deep: '#0891b2',
-          dark: '#155e75',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          glow: 'rgb(var(--accent-glow) / <alpha-value>)',
+          deep: 'rgb(var(--accent-deep) / <alpha-value>)',
+          dark: 'rgb(var(--accent-dark) / <alpha-value>)',
         },
       },
       boxShadow: {

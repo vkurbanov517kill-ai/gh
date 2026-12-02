@@ -2,8 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark theme (default) — ink palette, RGB channels for Tailwind alpha support */
 :root {
   color-scheme: dark;
+
+  --ink-950: 7 9 13;
+  --ink-900: 10 13 19;
+  --ink-850: 13 17 24;
+  --ink-800: 17 22 32;
+  --ink-750: 22 28 40;
+  --ink-700: 27 34 48;
+  --ink-600: 39 48 63;
+  --ink-500: 58 69 84;
+  --ink-400: 91 102 117;
+  --ink-300: 136 147 163;
+  --ink-200: 179 188 201;
+  --ink-100: 221 227 236;
+  --ink-50: 243 246 250;
+
+  --accent: 34 211 238;
+  --accent-glow: 103 232 249;
+  --accent-deep: 8 145 178;
+  --accent-dark: 21 94 117;
+}
+
+/* Light theme — activated via .light class on <html> or root wrapper */
+.light {
+  color-scheme: light;
+
+  --ink-950: 244 246 250;
+  --ink-900: 238 241 247;
+  --ink-850: 231 235 243;
+  --ink-800: 222 227 236;
+  --ink-750: 210 216 228;
+  --ink-700: 203 210 223;
+  --ink-600: 179 188 201;
+  --ink-500: 116 128 145;
+  --ink-400: 91 102 117;
+  --ink-300: 71 81 97;
+  --ink-200: 49 58 73;
+  --ink-100: 33 41 54;
+  --ink-50: 20 26 36;
+
+  --accent: 8 145 178;
+  --accent-glow: 14 116 144;
+  --accent-deep: 21 94 117;
+  --accent-dark: 60 105 120;
 }
 
 html {
@@ -13,11 +57,12 @@ html {
 }
 
 body {
-  background-color: #07090d;
-  color: #dde3ec;
+  background-color: rgb(var(--ink-950));
+  color: rgb(var(--ink-100));
   font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Subtle ambient grid + glow backdrop */
@@ -30,6 +75,13 @@ body {
     radial-gradient(900px circle at 15% -10%, rgba(34, 211, 238, 0.08), transparent 45%),
     radial-gradient(800px circle at 90% 5%, rgba(8, 145, 178, 0.07), transparent 40%),
     linear-gradient(180deg, #07090d 0%, #0a0d13 100%);
+}
+
+.light .app-backdrop {
+  background:
+    radial-gradient(900px circle at 15% -10%, rgba(8, 145, 178, 0.07), transparent 45%),
+    radial-gradient(800px circle at 90% 5%, rgba(14, 116, 144, 0.05), transparent 40%),
+    linear-gradient(180deg, #f4f6fa 0%, #eef1f7 100%);
 }
 
 .app-backdrop::before {
@@ -49,15 +101,15 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0d13;
+  background: rgb(var(--ink-900));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b2230;
+  background: rgb(var(--ink-700));
   border-radius: 8px;
-  border: 2px solid #0a0d13;
+  border: 2px solid rgb(var(--ink-900));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #27303f;
+  background: rgb(var(--ink-600));
 }
 
 @layer components {
@@ -73,9 +125,9 @@ body {
   }
   .chip-active {
     border-color: theme('colors.accent.DEFAULT');
-    background-color: rgba(34, 211, 238, 0.12);
+    background-color: rgb(var(--accent) / 0.12);
     color: theme('colors.accent.glow');
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 0 18px -6px rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 0 1px rgb(var(--accent) / 0.3), 0 0 18px -6px rgb(var(--accent) / 0.5);
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-ink-200 transition-colors duration-200 hover:bg-ink-800 hover:text-ink-50;
