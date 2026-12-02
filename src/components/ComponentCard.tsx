@@ -1,4 +1,4 @@
-import { Check, X, Plus, Calendar, Cpu, Thermometer, Wrench } from 'lucide-react';
+import { Check, X, Hammer, Calendar, Cpu, Thermometer, GitCompareArrows } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
@@ -104,26 +104,28 @@ export default function ComponentCard({
           <button
             onClick={() => onAddToBuild(component)}
             title={inBuild ? 'В сборке — нажмите, чтобы убрать' : 'Добавить в сборку'}
-            className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all ${
               inBuild
                 ? 'border-accent/50 bg-accent/15 text-accent-glow'
                 : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
             }`}
           >
-            {inBuild ? <Check className="h-4 w-4" /> : <Wrench className="h-4 w-4" />}
+            {inBuild ? <Check className="h-3.5 w-3.5" /> : <Hammer className="h-3.5 w-3.5" />}
+            В сборку
           </button>
         )}
         <button
           onClick={() => onToggleCompare(component.id)}
           disabled={compareDisabled && !inCompare}
           title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
-          className={`grid h-8 w-8 place-items-center rounded-lg border transition-all ${
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all ${
             inCompare
               ? 'border-accent/50 bg-accent/15 text-accent-glow'
               : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
           }`}
         >
-          {inCompare ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {inCompare ? <Check className="h-3.5 w-3.5" /> : <GitCompareArrows className="h-3.5 w-3.5" />}
+          В сравнение
         </button>
         <button
           onClick={() => onSelect(component)}
