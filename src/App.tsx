@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Cpu, Wrench, Sun, Moon } from 'lucide-react';
+import { Search, X, SlidersHorizontal, GitCompareArrows, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
@@ -206,7 +206,7 @@ export default function App() {
               className="relative grid h-9 w-9 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 disabled:opacity-40"
               aria-label="Сравнение"
             >
-              <GitCompareArrows className="h-4 w-4" />
+              <Plus className="h-4 w-4" />
               {compareIds.length > 0 && (
                 <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-ink-950">
                   {compareIds.length}

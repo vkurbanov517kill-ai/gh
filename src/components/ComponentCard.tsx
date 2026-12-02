@@ -1,4 +1,4 @@
-import { Check, X, Hammer, Calendar, Cpu, Thermometer, GitCompareArrows } from 'lucide-react';
+import { Check, X, Hammer, Calendar, Cpu, Thermometer, Plus } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
 
@@ -124,7 +124,7 @@ export default function ComponentCard({
               : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
           }`}
         >
-          {inCompare ? <Check className="h-3.5 w-3.5" /> : <GitCompareArrows className="h-3.5 w-3.5" />}
+          {inCompare ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
           В сравнение
         </button>
         <button
