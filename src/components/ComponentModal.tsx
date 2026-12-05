@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
 import { X, Cpu, Thermometer, Wrench, Check } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
 import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
