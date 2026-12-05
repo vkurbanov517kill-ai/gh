@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
 import { X, Cpu, Thermometer, Wrench, Check } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -81,7 +82,7 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
             )}
             {component.useCases.map((u) => (
               <span key={u} className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${useCaseColors[u]}`}>
-                {useCaseLabel(u)}
+                {caseLabel(u)}
               </span>
             ))}
           </div>

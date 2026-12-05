@@ -1,6 +1,7 @@
-import { Check, X, Hammer, Calendar, Cpu, Thermometer, Plus } from 'lucide-react';
+/* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
+import { Check, Hammer, Calendar, Cpu, Thermometer, Plus } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
-import { getIcon, tierColor, tierLabel, useCaseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
 
 interface Props {
   component: PCComponent;
@@ -93,7 +94,7 @@ export default function ComponentCard({
       <div className="mt-3 flex flex-wrap gap-1.5">
         {component.useCases.slice(0, 3).map((u) => (
           <span key={u} className="chip pointer-events-none text-[10px]">
-            {useCaseLabel(u)}
+            {caseLabel(u)}
           </span>
         ))}
       </div>

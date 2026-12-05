@@ -1,19 +1,24 @@
-import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
+import { useMemo, useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
-import ComponentCard from '@/components/ComponentCard';
-import ComponentModal from '@/components/ComponentModal';
 import ComparisonTray from '@/components/ComparisonTray';
-import CompareModal from '@/components/CompareModal';
 import CategorySection from '@/components/CategorySection';
-import BuildCheckerModal from '@/components/BuildCheckerModal';
+
+const ComponentModal = lazy(() => import('@/components/ComponentModal'));
+const CompareModal = lazy(() => import('@/components/CompareModal'));
+const BuildCheckerModal = lazy(() => import('@/components/BuildCheckerModal'));
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ComponentCategory | 'all'>('all');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedQuery(query), 200);
+    return () => clearTimeout(id);
+  }, [query]);
+  const [, setActiveCategory] = useState<ComponentCategory | 'all'>('all');
   const [filters, setFilters] = useState<Record<string, Set<string>>>({});
   const [selected, setSelected] = useState<PCComponent | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -116,7 +121,7 @@ export default function App() {
   }, [showCompare, selected, showSearch]);
 
   const globalResults = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     if (!q) return [];
     return COMPONENTS.filter((c) => {
       const haystack = `${c.name} ${c.brand} ${c.tagline} ${c.useCases.join(' ')} ${c.specs
@@ -124,7 +129,7 @@ export default function App() {
         .join(' ')}`.toLowerCase();
       return haystack.includes(q);
     }).slice(0, 12);
-  }, [query]);
+  }, [debouncedQuery]);
 
   const scrollToCategory = (id: ComponentCategory) => {
     setActiveCategory('all');
@@ -281,28 +286,30 @@ export default function App() {
         onClear={() => setCompareIds([])}
       />
 
-      {selected && (
-        <ComponentModal
-          component={selected}
-          onClose={() => setSelected(null)}
-          onAddToBuild={toggleAddToBuild}
-          inBuild={!!build[selected.category] && build[selected.category]!.id === selected.id}
-        />
-      )}
+      <Suspense fallback={null}>
+        {selected && (
+          <ComponentModal
+            component={selected}
+            onClose={() => setSelected(null)}
+            onAddToBuild={toggleAddToBuild}
+            inBuild={!!build[selected.category] && build[selected.category]!.id === selected.id}
+          />
+        )}
 
-      {showCompare && (
-        <CompareModal items={compareItems} onClose={() => setShowCompare(false)} />
-      )}
+        {showCompare && (
+          <CompareModal items={compareItems} onClose={() => setShowCompare(false)} />
+        )}
 
-      {showBuild && (
-        <BuildCheckerModal
-          build={build}
-          onClose={() => setShowBuild(false)}
-          onSetPart={setBuildPart}
-          onClearPart={clearBuildPart}
-          onClearAll={clearBuildAll}
-        />
-      )}
+        {showBuild && (
+          <BuildCheckerModal
+            build={build}
+            onClose={() => setShowBuild(false)}
+            onSetPart={setBuildPart}
+            onClearPart={clearBuildPart}
+            onClearAll={clearBuildAll}
+          />
+        )}
+      </Suspense>
 
       {/* Global search overlay */}
       {showSearch && (
@@ -331,13 +338,13 @@ export default function App() {
               </button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-2">
-              {query.trim() === '' ? (
+              {debouncedQuery.trim() === '' ? (
                 <div className="px-4 py-10 text-center text-sm text-ink-400">
                   Начните вводить — поиск по всем {COMPONENTS.length} компонентам.
                 </div>
               ) : globalResults.length === 0 ? (
                 <div className="px-4 py-10 text-center text-sm text-ink-400">
-                  Ничего не найдено по запросу «{query}».
+                  Ничего не найдено по запросу «{debouncedQuery}».
                 </div>
               ) : (
                 <ul className="space-y-1">

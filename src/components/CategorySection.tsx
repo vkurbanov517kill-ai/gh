@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
 import { useMemo } from 'react';
 import { X, RotateCcw } from 'lucide-react';
 import { type CategoryMeta, type PCComponent, COMPONENTS } from '@/data/components';

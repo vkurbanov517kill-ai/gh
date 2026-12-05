@@ -1,8 +1,8 @@
 {
   "assets": {
-    "maxAge": 86400,
+    "maxAge": 31536000,
     "immutable": true,
     "html": "must-revalidate"
   },
-  "note": "Cache lifetime: 1 day for assets, HTML always revalidated"
+  "note": "Assets are content-hashed by Vite: cache for 1 year, immutable. HTML is always revalidated."
 }

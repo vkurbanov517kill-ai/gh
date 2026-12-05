@@ -1,6 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* class-based dark variant — matches the pre-migration config (darkMode: 'class').
+   Note: this app toggles the `.light` class; `.dark` is not toggled anywhere,
+   so `dark:` rules keep the original (never-active) behavior. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink-950: rgb(var(--ink-950));
+  --color-ink-900: rgb(var(--ink-900));
+  --color-ink-850: rgb(var(--ink-850));
+  --color-ink-800: rgb(var(--ink-800));
+  --color-ink-750: rgb(var(--ink-750));
+  --color-ink-700: rgb(var(--ink-700));
+  --color-ink-600: rgb(var(--ink-600));
+  --color-ink-500: rgb(var(--ink-500));
+  --color-ink-400: rgb(var(--ink-400));
+  --color-ink-300: rgb(var(--ink-300));
+  --color-ink-200: rgb(var(--ink-200));
+  --color-ink-100: rgb(var(--ink-100));
+  --color-ink-50: rgb(var(--ink-50));
+
+  --color-accent: rgb(var(--accent));
+  --color-accent-glow: rgb(var(--accent-glow));
+  --color-accent-deep: rgb(var(--accent-deep));
+  --color-accent-dark: rgb(var(--accent-dark));
+
+  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 8px 30px -8px rgba(34, 211, 238, 0.45);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+
+  --animate-fadeIn: fadeIn 0.4s ease-out both;
+  --animate-scaleIn: scaleIn 0.18s ease-out both;
+  --animate-slideUp: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.96); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(100%); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
 
 /* Dark theme (default) — ink palette, RGB channels for Tailwind alpha support */
 :root {
@@ -115,18 +162,18 @@ body {
 @layer components {
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200 cursor-pointer select-none;
-    border-color: theme('colors.ink.600');
-    background-color: theme('colors.ink.800');
-    color: theme('colors.ink.200');
+    border-color: var(--color-ink-600);
+    background-color: var(--color-ink-800);
+    color: var(--color-ink-200);
   }
   .chip:hover {
-    border-color: theme('colors.ink.500');
-    color: theme('colors.ink.100');
+    border-color: var(--color-ink-500);
+    color: var(--color-ink-100);
   }
   .chip-active {
-    border-color: theme('colors.accent.DEFAULT');
+    border-color: var(--color-accent);
     background-color: rgb(var(--accent) / 0.12);
-    color: theme('colors.accent.glow');
+    color: var(--color-accent-glow);
     box-shadow: 0 0 0 1px rgb(var(--accent) / 0.3), 0 0 18px -6px rgb(var(--accent) / 0.5);
   }
   .btn-ghost {
