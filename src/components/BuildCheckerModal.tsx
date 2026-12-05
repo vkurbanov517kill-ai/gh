@@ -1,7 +1,7 @@
 import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench } from 'lucide-react';
 import { type PCComponent, type ComponentCategory, CATEGORIES, COMPONENTS } from '@/data/components';
 import { getIcon, tierLabel, versionLabel } from '@/lib/ui';
-import { type BuildSelection, type CheckResult, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';
+import { type BuildSelection, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';
 import { useMemo, useState } from 'react';
 
 interface Props {

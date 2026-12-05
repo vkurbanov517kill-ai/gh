@@ -1,10 +1,9 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { Search, X, SlidersHorizontal, GitCompareArrows, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
-import ComponentCard from '@/components/ComponentCard';
 import ComponentModal from '@/components/ComponentModal';
 import ComparisonTray from '@/components/ComparisonTray';
 import CompareModal from '@/components/CompareModal';
@@ -13,7 +12,7 @@ import BuildCheckerModal from '@/components/BuildCheckerModal';
 
 export default function App() {
   const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<ComponentCategory | 'all'>('all');
+  const [, setActiveCategory] = useState<ComponentCategory | 'all'>('all');
   const [filters, setFilters] = useState<Record<string, Set<string>>>({});
   const [selected, setSelected] = useState<PCComponent | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);

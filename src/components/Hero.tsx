@@ -1,7 +1,7 @@
 import { Sparkles, Layers } from 'lucide-react';
-import { CATEGORIES, COMPONENTS } from '@/data/components';
+import { CATEGORIES, COMPONENTS, type ComponentCategory } from '@/data/components';
 
-export default function Hero({ onJump }: { onJump: (id: any) => void }) {
+export default function Hero({ onJump }: { onJump: (id: ComponentCategory) => void }) {
   return (
     <section className="relative overflow-hidden pt-10 sm:pt-16">
       <div className="mx-auto max-w-3xl text-center">
