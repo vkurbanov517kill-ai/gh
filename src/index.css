@@ -1,3 +1,5 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 @import "tailwindcss";
 
 /* class-based dark variant — matches the pre-migration config (darkMode: 'class').
@@ -6,8 +8,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
 
   --color-ink-950: rgb(var(--ink-950));
   --color-ink-900: rgb(var(--ink-900));
@@ -106,7 +108,7 @@ html {
 body {
   background-color: rgb(var(--ink-950));
   color: rgb(var(--ink-100));
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Variable', 'Inter', sans-serif;
   margin: 0;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
