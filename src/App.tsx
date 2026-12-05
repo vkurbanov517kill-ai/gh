@@ -111,14 +111,15 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (showCompare) setShowCompare(false);
+        if (showBuild) setShowBuild(false);
+        else if (showCompare) setShowCompare(false);
         else if (selected) setSelected(null);
         else if (showSearch) setShowSearch(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showCompare, selected, showSearch]);
+  }, [showBuild, showCompare, selected, showSearch]);
 
   const globalResults = useMemo(() => {
     const q = debouncedQuery.trim().toLowerCase();
