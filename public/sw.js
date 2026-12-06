@@ -1,10 +1,10 @@
-const CACHE_NAME = 'wikipc-v2';
-const ASSET_CACHE = 'wikipc-assets-v2';
+const CACHE_NAME = 'wikipc-v3';
+const ASSET_CACHE = 'wikipc-assets-v3';
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(ASSET_CACHE).then((cache) => cache.addAll(['/'])));
+  event.waitUntil(caches.open(ASSET_CACHE).then((cache) => cache.addAll(['./'])));
 });
 
 self.addEventListener('activate', (event) => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isHTML = request.mode === 'navigate' || request.destination === 'document';
-  const isViteAsset = url.pathname.startsWith('/assets/');
+  const isViteAsset = url.pathname.includes('/assets/');
   const isAsset = isViteAsset || url.pathname.match(/\.(js|css|woff2?|png|svg|jpg|jpeg|webp)$/i);
 
   if (isHTML) {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((r) => r || caches.match('/')))
+        .catch(() => caches.match(request).then((r) => r || caches.match('./')))
     );
     return;
   }
