@@ -1,5 +1,4 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+@import './fonts.css';
 @import "tailwindcss";
 
 /* class-based dark variant — matches the pre-migration config (darkMode: 'class').

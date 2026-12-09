@@ -28,7 +28,7 @@ export default function ComponentCard({
 
   return (
     <div
-      className={`group surface relative flex flex-col overflow-hidden p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-600 hover:shadow-card ${
+      className={`group surface relative flex flex-col overflow-hidden p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-600 hover:shadow-card ${
         inCompare ? 'ring-1 ring-accent/50' : ''
       }`}
     >
@@ -78,7 +78,7 @@ export default function ComponentCard({
       </div>
 
       {/* Tagline */}
-      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-400">{component.tagline}</p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-400">{component.tagline}</p>
 
       {/* Spec highlights (first 3) */}
       <ul className="mt-3 space-y-1.5 border-t border-ink-700/70 pt-3">
@@ -100,18 +100,18 @@ export default function ComponentCard({
       </div>
 
       {/* Footer: actions */}
-      <div className="mt-auto flex items-center justify-end gap-1.5 pt-4">
+      <div className="mt-auto flex flex-nowrap items-center justify-end gap-2 pt-4">
         {onAddToBuild && (
           <button
             onClick={() => onAddToBuild(component)}
             title={inBuild ? 'В сборке — нажмите, чтобы убрать' : 'Добавить в сборку'}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10px] font-medium transition-all ${
               inBuild
                 ? 'border-accent/50 bg-accent/15 text-accent-glow'
                 : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
             }`}
           >
-            {inBuild ? <Check className="h-3.5 w-3.5" /> : <Hammer className="h-3.5 w-3.5" />}
+            {inBuild ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Hammer className="h-3.5 w-3.5 shrink-0" />}
             В сборку
           </button>
         )}
@@ -119,18 +119,18 @@ export default function ComponentCard({
           onClick={() => onToggleCompare(component.id)}
           disabled={compareDisabled && !inCompare}
           title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all ${
+          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10px] font-medium transition-all ${
             inCompare
               ? 'border-accent/50 bg-accent/15 text-accent-glow'
               : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
           }`}
         >
-          {inCompare ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+          {inCompare ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Plus className="h-3.5 w-3.5 shrink-0" />}
           В сравнение
         </button>
         <button
           onClick={() => onSelect(component)}
-          className="rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-ink-600 bg-ink-800 px-1 py-1.5 text-[10px] font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
         >
           Подробно
         </button>

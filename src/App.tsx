@@ -1,11 +1,12 @@
-import { useMemo, useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react';
 import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
-import { CATEGORIES, COMPONENTS, type ComponentCategory, type PCComponent } from '@/data/components';
+import { CATEGORIES, TOTAL_COMPONENTS, loadAll, findComponent, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
 import ComparisonTray from '@/components/ComparisonTray';
 import CategorySection from '@/components/CategorySection';
+import SectionSkeleton from '@/components/SectionSkeleton';
 
 const ComponentModal = lazy(() => import('@/components/ComponentModal'));
 const CompareModal = lazy(() => import('@/components/CompareModal'));
@@ -103,7 +104,7 @@ export default function App() {
   const buildFilled = Object.values(build).filter(Boolean).length;
 
   const compareItems = useMemo(
-    () => compareIds.map((id) => COMPONENTS.find((c) => c.id === id)).filter(Boolean) as PCComponent[],
+    () => compareIds.map((id) => findComponent(id)).filter(Boolean) as PCComponent[],
     [compareIds],
   );
 
@@ -121,16 +122,31 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [showBuild, showCompare, selected, showSearch]);
 
+  // Глобальный поиск работает по всем категориям — при первом открытии поиска
+  // подгружаются все чанки данных (дальше из кэша модуля)
+  const [searchData, setSearchData] = useState<PCComponent[] | null>(null);
+  useEffect(() => {
+    if (showSearch && !searchData) {
+      let cancelled = false;
+      loadAll().then((all) => {
+        if (!cancelled) setSearchData(all);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [showSearch, searchData]);
+
   const globalResults = useMemo(() => {
     const q = debouncedQuery.trim().toLowerCase();
-    if (!q) return [];
-    return COMPONENTS.filter((c) => {
+    if (!q || !searchData) return [];
+    return searchData.filter((c) => {
       const haystack = `${c.name} ${c.brand} ${c.tagline} ${c.useCases.join(' ')} ${c.specs
         .map((s) => `${s.label} ${s.value}`)
         .join(' ')}`.toLowerCase();
       return haystack.includes(q);
     }).slice(0, 12);
-  }, [debouncedQuery]);
+  }, [debouncedQuery, searchData]);
 
   const scrollToCategory = (id: ComponentCategory) => {
     setActiveCategory('all');
@@ -230,7 +246,7 @@ export default function App() {
         <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORIES.map((cat) => {
             const Icon = getIcon(cat.icon);
-            const count = COMPONENTS.filter((c) => c.category === cat.id).length;
+            const count = cat.count;
             return (
               <button
                 key={cat.id}
@@ -253,18 +269,19 @@ export default function App() {
         {/* Component sections */}
         <div className="mt-16 space-y-20">
           {CATEGORIES.map((cat) => (
-            <CategorySection
-              key={cat.id}
-              category={cat}
-              filters={filters}
-              onToggleFilter={toggleFilter}
-              onClearFilters={clearFilters}
-              onSelect={setSelected}
-              onToggleCompare={toggleCompare}
-              compareIds={compareIds}
-              onAddToBuild={toggleAddToBuild}
-              buildIdForCategory={build[cat.id]?.id}
-            />
+            <LazySection key={cat.id} id={`section-${cat.id}`}>
+              <CategorySection
+                category={cat}
+                filters={filters}
+                onToggleFilter={toggleFilter}
+                onClearFilters={clearFilters}
+                onSelect={setSelected}
+                onToggleCompare={toggleCompare}
+                compareIds={compareIds}
+                onAddToBuild={toggleAddToBuild}
+                buildIdForCategory={build[cat.id]?.id}
+              />
+            </LazySection>
           ))}
         </div>
 
@@ -341,7 +358,11 @@ export default function App() {
             <div className="max-h-[60vh] overflow-y-auto p-2">
               {debouncedQuery.trim() === '' ? (
                 <div className="px-4 py-10 text-center text-sm text-ink-400">
-                  Начните вводить — поиск по всем {COMPONENTS.length} компонентам.
+                  Начните вводить — поиск по всем {TOTAL_COMPONENTS} компонентам.
+                </div>
+              ) : !searchData ? (
+                <div className="px-4 py-10 text-center text-sm text-ink-400">
+                  Загружаем каталог…
                 </div>
               ) : globalResults.length === 0 ? (
                 <div className="px-4 py-10 text-center text-sm text-ink-400">
@@ -387,6 +408,40 @@ export default function App() {
 
       {/* Keyboard shortcut for search */}
       <KeyboardShortcuts onOpenSearch={() => setShowSearch(true)} />
+    </div>
+  );
+}
+
+// Секция монтируется, когда приближается к вьюпорту: её данные подгружаются
+// отдельным чанком, до этого показываем плейсхолдер. Якорь-переход работает
+// даже до монтирования — id стоит на обёртке.
+function LazySection({ id, children }: { id: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div id={id} ref={ref} className="scroll-mt-20">
+      {visible ? children : <SectionSkeleton />}
     </div>
   );
 }

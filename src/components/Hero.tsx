@@ -1,5 +1,5 @@
 import { Sparkles, Layers } from 'lucide-react';
-import { CATEGORIES, COMPONENTS, type ComponentCategory } from '@/data/components';
+import { CATEGORIES, TOTAL_COMPONENTS, type ComponentCategory } from '@/data/components';
 
 export default function Hero({ onJump }: { onJump: (id: ComponentCategory) => void }) {
   return (
@@ -7,7 +7,7 @@ export default function Hero({ onJump }: { onJump: (id: ComponentCategory) => vo
       <div className="mx-auto max-w-3xl text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-ink-700 bg-ink-850/60 px-3 py-1 text-xs font-medium text-ink-300 backdrop-blur">
           <Sparkles className="h-3.5 w-3.5 text-accent-glow" />
-          <span>Статичный справочник · {COMPONENTS.length} компонентов · {CATEGORIES.length} категорий</span>
+          <span>Статичный справочник · {TOTAL_COMPONENTS} компонентов · {CATEGORIES.length} категорий</span>
         </div>
 
         <h1 className="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink-50 sm:text-6xl">

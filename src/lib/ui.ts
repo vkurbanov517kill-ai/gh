@@ -77,6 +77,16 @@ export function caseLabel(u: UseCase): string {
   }
 }
 
+export function coresLabel(cores: string): string {
+  const n = Number(cores);
+  if (!Number.isFinite(n)) return cores;
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} ядро`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} ядра`;
+  return `${n} ядер`;
+}
+
 export function versionLabel(v: string): string {
   switch (v) {
     case 'desktop':

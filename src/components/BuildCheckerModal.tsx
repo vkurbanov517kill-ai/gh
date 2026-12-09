@@ -1,8 +1,8 @@
 import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench } from 'lucide-react';
-import { type PCComponent, type ComponentCategory, CATEGORIES, COMPONENTS } from '@/data/components';
+import { type PCComponent, type ComponentCategory, CATEGORIES, loadAll } from '@/data/components';
 import { getIcon, tierLabel, versionLabel } from '@/lib/ui';
 import { type BuildSelection, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface Props {
   build: BuildSelection;
@@ -21,6 +21,13 @@ const STATUS_META: Record<CheckStatus, { icon: typeof Check; color: string; bg: 
 export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPart, onClearAll }: Props) {
   const [pickingFor, setPickingFor] = useState<ComponentCategory | null>(null);
   const [pickQuery, setPickQuery] = useState('');
+  // Список для выбора компонента строится по всем категориям — грузим их при первом открытии пикера
+  const [allComponents, setAllComponents] = useState<PCComponent[] | null>(null);
+  useEffect(() => {
+    if (pickingFor && !allComponents) {
+      loadAll().then(setAllComponents);
+    }
+  }, [pickingFor, allComponents]);
 
   const checks = useMemo(() => checkCompatibility(build), [build]);
   const summary = useMemo(() => getSummary(build), [build]);
@@ -33,15 +40,15 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
   const overallMeta = STATUS_META[overallStatus];
 
   const pickOptions = useMemo(() => {
-    if (!pickingFor) return [];
+    if (!pickingFor) return null;
     const cat = CATEGORIES.find((c) => c.id === pickingFor)!;
-    const all = COMPONENTS.filter((c) => c.category === pickingFor);
+    const all = allComponents?.filter((c) => c.category === pickingFor) ?? [];
     const q = pickQuery.trim().toLowerCase();
     const filtered = q
       ? all.filter((c) => `${c.name} ${c.brand} ${c.tagline}`.toLowerCase().includes(q))
       : all;
     return { cat, items: filtered };
-  }, [pickingFor, pickQuery]);
+  }, [pickingFor, pickQuery, allComponents]);
 
   return (
     <div
@@ -235,7 +242,9 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
               </button>
             </div>
             <div className="max-h-80 overflow-y-auto p-2">
-              {pickOptions.items.length === 0 ? (
+              {!allComponents ? (
+                <div className="px-4 py-8 text-center text-sm text-ink-400">Загрузка каталога…</div>
+              ) : pickOptions.items.length === 0 ? (
                 <div className="px-4 py-8 text-center text-sm text-ink-400">Ничего не найдено</div>
               ) : (
                 <ul className="space-y-1">
