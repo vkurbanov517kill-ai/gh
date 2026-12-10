@@ -9,6 +9,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      // Preact вместо React: алиасы перенаправляют все импорты react* на preact.
+      // Порядок важен: более специфичные ключи — раньше (react/jsx-runtime иначе
+      // попадёт под префиксный алиас 'react').
+      'react/jsx-runtime': 'preact/jsx-runtime',
+      react: 'preact/compat',
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
@@ -16,9 +21,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return;
-          if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react-vendor';
+          if (id.includes('preact') || id.includes('lucide')) console.log('[chunk]', id);
+          // Preact (в т.ч. через алиасы react→preact/compat) — отдельный vendor-чанк
+          if (id.includes('preact')) return 'react-vendor';
           if (id.includes('lucide-react')) return 'icons';
+          if (!id.includes('node_modules')) return;
         },
       },
     },
