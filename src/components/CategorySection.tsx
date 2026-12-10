@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { X, RotateCcw } from 'lucide-react';
 import { type CategoryMeta, type PCComponent, loadCategory } from '@/data/components';
 import { getIcon, tierLabel, versionLabel, coresLabel } from '@/lib/ui';
+import { usePriceFeed, priceDrop } from '@/lib/prices';
 import ComponentCard from './ComponentCard';
 import EmptyState from './EmptyState';
 
@@ -44,6 +45,11 @@ export default function CategorySection({
   }, [category.id]);
 
   const items = useMemo(() => (data ?? []).filter((c) => c.category === category.id), [data]);
+  const feed = usePriceFeed();
+  const discountCount = useMemo(
+    () => items.filter((c) => priceDrop(c, feed) !== null).length,
+    [items, feed],
+  );
 
   const activeFilterCount = useMemo(
     () => Object.entries(filters).filter(([k, v]) => k.startsWith(`${category.id}:`) && v.size > 0).length,
@@ -80,8 +86,15 @@ export default function CategorySection({
             </div>
           </div>
         </div>
-        <div className="text-sm text-ink-400">
-          показано <span className="font-mono text-ink-200">{sorted.length}</span> из {items.length}
+        <div className="flex flex-wrap items-center gap-3 text-sm text-ink-400">
+          {discountCount > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+              ↓ {discountCount} со скидкой
+            </span>
+          )}
+          <span>
+            показано <span className="font-mono text-ink-200">{sorted.length}</span> из {items.length}
+          </span>
         </div>
       </div>
 

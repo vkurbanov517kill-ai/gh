@@ -2,6 +2,7 @@
 import { Check, Hammer, Calendar, Cpu, Thermometer, Plus } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { usePriceFeed, priceDrop } from '@/lib/prices';
 
 interface Props {
   component: PCComponent;
@@ -25,6 +26,8 @@ export default function ComponentCard({
   inBuild,
 }: Props) {
   const Icon = getIcon(category.icon);
+  const feed = usePriceFeed();
+  const drop = priceDrop(component, feed);
 
   return (
     <div
@@ -38,6 +41,14 @@ export default function ComponentCard({
           <Icon className="h-5 w-5" strokeWidth={2} />
         </span>
         <div className="flex items-center gap-2">
+          {drop && (
+            <span
+              className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300"
+              title={`Цена снизилась на ${drop.pct}%`}
+            >
+              ↓ −{drop.pct}%
+            </span>
+          )}
           {component.facets.version && (
             <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
               {versionLabel(component.facets.version)}

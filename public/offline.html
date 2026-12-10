@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b12" />
+    <meta name="robots" content="noindex" />
+    <title>WikiPC — нет соединения</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(1200px 600px at 50% -10%, #141a2a 0%, #0b0b12 55%);
+        color: #e7e9f0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        max-width: 440px;
+        margin: 24px;
+        padding: 36px 32px;
+        text-align: center;
+        border: 1px solid #232734;
+        border-radius: 24px;
+        background: rgba(17, 20, 28, 0.72);
+        backdrop-filter: blur(8px);
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 18px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        border: 1px solid #2a3040;
+        background: #12151f;
+        color: #5eead4;
+      }
+      h1 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.02em; }
+      p { margin: 0 0 22px; color: #98a0b3; line-height: 1.55; font-size: 14.5px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 12px;
+        background: #14b8a6;
+        color: #04121a;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(20, 184, 166, 0.25); }
+      .hint { margin-top: 16px; font-size: 12px; color: #6b7385; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          <rect x="9" y="9" width="6" height="6"></rect>
+          <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
+        </svg>
+      </div>
+      <h1>Нет соединения</h1>
+      <p>Не удалось загрузить WikiPC. Проверьте интернет и попробуйте снова — кэшированная версия приложения доступна офлайн.</p>
+      <a class="btn" href="./">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        Открыть WikiPC
+      </a>
+      <div class="hint">Данные кэшируются в браузере — повторная попытка сработает без сети.</div>
+    </main>
+  </body>
+</html>

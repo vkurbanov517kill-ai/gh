@@ -1,7 +1,8 @@
 import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react';
-import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon, TrendingDown } from 'lucide-react';
 import { CATEGORIES, TOTAL_COMPONENTS, loadAll, findComponent, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
+import { usePriceFeed, countDrops } from '@/lib/prices';
 import type { BuildSelection } from '@/lib/compatibility';
 import Hero from '@/components/Hero';
 import ComparisonTray from '@/components/ComparisonTray';
@@ -11,6 +12,14 @@ import SectionSkeleton from '@/components/SectionSkeleton';
 const ComponentModal = lazy(() => import('@/components/ComponentModal'));
 const CompareModal = lazy(() => import('@/components/CompareModal'));
 const BuildCheckerModal = lazy(() => import('@/components/BuildCheckerModal'));
+
+function pluralRu(n: number): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return 'позиция';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'позиции';
+  return 'позиций';
+}
 
 export default function App() {
   const [query, setQuery] = useState('');
@@ -27,6 +36,9 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false);
   const [showBuild, setShowBuild] = useState(false);
   const [build, setBuild] = useState<BuildSelection>({});
+  const [hidePriceBanner, setHidePriceBanner] = useState(false);
+  const feed = usePriceFeed();
+  const drops = countDrops(feed);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('theme');
     return saved === 'light' ? 'light' : 'dark';
@@ -267,6 +279,25 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl px-4 pb-32 pt-6 sm:px-6 lg:px-8">
         <Hero onJump={scrollToCategory} />
+
+        {/* Уведомление о снижении цен (из фида prices.json) */}
+        {feed && drops > 0 && !hidePriceBanner && (
+          <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+            <div className="flex items-center gap-2.5 text-sm text-emerald-200">
+              <TrendingDown className="h-4 w-4 shrink-0" />
+              <span>
+                Снижение цен: <b className="font-mono">{drops}</b> {pluralRu(drops)} в каталоге — ищите бейдж «↓» на карточках.
+              </span>
+            </div>
+            <button
+              onClick={() => setHidePriceBanner(true)}
+              aria-label="Скрыть уведомление о снижении цен"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-emerald-300/80 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         {/* Category quick-nav */}
         <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

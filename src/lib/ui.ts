@@ -124,6 +124,19 @@ export function formatPriceRange(lowUsd: number, highUsd: number): string {
 }
 
 /**
+ * Поисковые ссылки на магазины (DNS и Ситилинк) по названию модели.
+ * Прямых ссылок на товары в каталоге нет, поэтому используем поиск магазина —
+ * такие ссылки не устаревают и всегда ведут к актуальной выдаче.
+ */
+export function storeSearchUrls(name: string): { dns: string; citilink: string } {
+  const q = encodeURIComponent(name.trim());
+  return {
+    dns: `https://www.dns-shop.ru/search/?q=${q}`,
+    citilink: `https://www.citilink.ru/search/?q=${q}`,
+  };
+}
+
+/**
  * Копирует текст в буфер обмена. Сначала современный Clipboard API,
  * при отказе (нет разрешения / небезопасный контекст) — запасной вариант
  * через скрытый textarea и execCommand. Возвращает true при успехе.

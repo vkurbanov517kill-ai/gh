@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-10T20:00:00Z",
+  "source": "demo-feed",
+  "currency": "USD",
+  "note": "Демонстрационный фид цен. Контракт: items[componentId] = { low, high, wasLow, wasHigh } в USD, где low/high — текущая цена, wasLow/wasHigh — обычная. Подставьте реальный источник, сохранив этот формат.",
+  "items": {
+    "cpu-i9-14900k": { "low": 479, "high": 549, "wasLow": 549, "wasHigh": 619 },
+    "cpu-i5-14600k": { "low": 269, "high": 299, "wasLow": 309, "wasHigh": 339 },
+    "gpu-4090": { "low": 1599, "high": 1799, "wasLow": 1799, "wasHigh": 1999 },
+    "gpu-4080super": { "low": 869, "high": 969, "wasLow": 999, "wasHigh": 1099 },
+    "monitor-27gr95qe": { "low": 799, "high": 899, "wasLow": 899, "wasHigh": 999 },
+    "monitor-odyssey-g7": { "low": 479, "high": 569, "wasLow": 549, "wasHigh": 649 },
+    "monitor-vg249q1a": { "low": 139, "high": 169, "wasLow": 169, "wasHigh": 199 },
+    "monitor-aw3423dw": { "low": 669, "high": 759, "wasLow": 749, "wasHigh": 849 },
+    "psu-rm850x": { "low": 119, "high": 149, "wasLow": 139, "wasHigh": 169 },
+    "psu-prime-tx-1000": { "low": 199, "high": 239, "wasLow": 229, "wasHigh": 269 }
+  }
+}

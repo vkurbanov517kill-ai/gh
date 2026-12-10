@@ -1,26 +1,37 @@
-const CACHE_NAME = 'wikipc-v3';
-const ASSET_CACHE = 'wikipc-assets-v3';
+// WikiPC service worker v4 — офлайн-оболочка + пре-кэш + кэш фида цен.
+const VERSION = 'v4';
+const SHELL_CACHE = `wikipc-shell-${VERSION}`;
+const ASSET_CACHE = `wikipc-assets-${VERSION}`;
 const ONE_DAY = 24 * 60 * 60 * 1000;
+
+// Пре-кэш: сама страница-оболочка, офлайн-страница и статичные ресурсы.
+// Хэш-ассеты (/assets/*) кэшируются лениво при первом запросе (см. fetch).
+const PRECACHE = ['./', './offline.html', './favicon.svg', './og-image.png'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(ASSET_CACHE).then((cache) => cache.addAll(['./'])));
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE))
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME && key !== ASSET_CACHE).map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== SHELL_CACHE && key !== ASSET_CACHE)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
@@ -28,49 +39,70 @@ self.addEventListener('fetch', (event) => {
 
   const isHTML = request.mode === 'navigate' || request.destination === 'document';
   const isViteAsset = url.pathname.includes('/assets/');
-  const isAsset = isViteAsset || url.pathname.match(/\.(js|css|woff2?|png|svg|jpg|jpeg|webp)$/i);
+  const isFeed = url.pathname.endsWith('/prices.json');
+  const isAsset =
+    isViteAsset || url.pathname.match(/\.(js|css|woff2?|png|svg|jpg|jpeg|webp)$/i);
 
+  // HTML-навигация: сеть → кэш оболочки → офлайн-страница.
   if (isHTML) {
-    // Network-first HTML with cache fallback for offline.
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
           }
           return response;
         })
-        .catch(() => caches.match(request).then((r) => r || caches.match('./')))
+        .catch(() =>
+          caches
+            .match(request)
+            .then((r) => r || caches.match('./'))
+            .then((r) => r || caches.match('./offline.html'))
+        )
     );
     return;
   }
 
+  // Хэш-ассеты неизменяемы: кэш навсегда, без ревалидации.
   if (isViteAsset) {
-    // Content-hashed files are immutable: cache forever, never revalidate.
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
-        return fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const cachedResponse = new Response(response.clone().body, {
-                status: response.status,
-                statusText: response.statusText,
-                headers: new Headers(response.headers),
-              });
-              caches.open(ASSET_CACHE).then((cache) => cache.put(request, cachedResponse));
-            }
-            return response;
-          })
-          .catch(() => Response.error());
+        return fetch(request).then((response) => {
+          if (response.ok) {
+            const cachedResponse = new Response(response.clone().body, {
+              status: response.status,
+              statusText: response.statusText,
+              headers: new Headers(response.headers),
+            });
+            caches.open(ASSET_CACHE).then((cache) => cache.put(request, cachedResponse));
+          }
+          return response;
+        });
       })
     );
     return;
   }
 
+  // Фид цен: сеть в приоритете, при офлайне — последний кэш.
+  if (isFeed) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((r) => r || Response.error()))
+    );
+    return;
+  }
+
+  // Прочие ассеты: сеть → кэш с окном в 1 сутки.
   if (isAsset) {
-    // Unkeyed assets: network-first with 1-day cache window.
     event.respondWith(
       caches.match(request).then((cached) => {
         const cacheTime = cached && cached.headers.get('sw-cached-at');
@@ -88,13 +120,11 @@ self.addEventListener('fetch', (event) => {
                 headers,
               });
               caches.open(ASSET_CACHE).then((cache) => cache.put(request, cachedResponse));
-              return response;
             }
             return response;
           })
           .catch(() => cached || Response.error());
       })
     );
-    return;
   }
 });

@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
-import { X, Cpu, Thermometer, Wrench, Check } from 'lucide-react';
+import { X, Cpu, Thermometer, Wrench, Check, ExternalLink } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
-import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor, formatPriceRange, storeSearchUrls } from '@/lib/ui';
+import { usePriceFeed, priceDrop } from '@/lib/prices';
 
 interface Props {
   component: PCComponent;
@@ -22,6 +23,9 @@ const useCaseColors: Record<UseCase, string> = {
 export default function ComponentModal({ component, onClose, onAddToBuild, inBuild }: Props) {
   const category = CATEGORIES.find((c) => c.id === component.category)!;
   const Icon = getIcon(category.icon);
+  const feed = usePriceFeed();
+  const drop = priceDrop(component, feed);
+  const stores = storeSearchUrls(component.name);
 
   return (
     <div
@@ -90,6 +94,53 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
 
         {/* Body */}
         <div className="max-h-[60vh] overflow-y-auto p-6">
+          {/* Цена + где купить */}
+          <div className="mb-6 rounded-2xl border border-ink-700 bg-ink-900/60 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-400">Цена</div>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  {drop ? (
+                    <>
+                      <span className="text-lg font-bold text-emerald-300">
+                        {formatPriceRange(drop.currentLow, drop.currentHigh)}
+                      </span>
+                      <span className="text-sm text-ink-500 line-through">
+                        {formatPriceRange(drop.baseLow, drop.baseHigh)}
+                      </span>
+                      <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                        ↓ −{drop.pct}%
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-lg font-bold text-ink-100">
+                      {formatPriceRange(component.priceLow, component.priceHigh)}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-ink-500">Где купить:</span>
+                <a
+                  href={stores.dns}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+                >
+                  DNS <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href={stores.citilink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+                >
+                  Ситилинк <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+
           <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-400">Характеристики</h3>
           <dl className="mt-3 divide-y divide-ink-700/70">
             {component.specs.map((s) => (
