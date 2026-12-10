@@ -37,6 +37,30 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  // Разбор ссылки ?build=…: восстанавливаем сохранённую сборку и открываем конструктор
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const buildParam = params.get('build');
+    if (!buildParam) return;
+    let cancelled = false;
+    loadAll().then((all) => {
+      if (cancelled) return;
+      const byId = new Map(all.map((c) => [c.id, c]));
+      const next: BuildSelection = {};
+      for (const id of buildParam.split(',')) {
+        const component = byId.get(id.trim());
+        if (component) next[component.category] = component;
+      }
+      if (Object.keys(next).length > 0) {
+        setBuild(next);
+        setShowBuild(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const toggleTheme = useCallback(() => {
     setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   }, []);
@@ -88,6 +112,8 @@ export default function App() {
   }, []);
 
   const clearBuildAll = useCallback(() => setBuild({}), []);
+
+  const applyBuild = useCallback((next: BuildSelection) => setBuild(next), []);
 
   const toggleAddToBuild = useCallback((component: PCComponent) => {
     setBuild((prev) => {
@@ -325,6 +351,7 @@ export default function App() {
             onSetPart={setBuildPart}
             onClearPart={clearBuildPart}
             onClearAll={clearBuildAll}
+            onApplyBuild={applyBuild}
           />
         )}
       </Suspense>

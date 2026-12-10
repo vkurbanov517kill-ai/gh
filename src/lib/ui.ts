@@ -122,3 +122,29 @@ export function formatPriceRange(lowUsd: number, highUsd: number): string {
   const hi = Math.round((highUsd * USD_TO_RUB) / 1000);
   return lo === hi ? `≈${lo}К ₽` : `≈${lo}–${hi}К ₽`;
 }
+
+/**
+ * Копирует текст в буфер обмена. Сначала современный Clipboard API,
+ * при отказе (нет разрешения / небезопасный контекст) — запасной вариант
+ * через скрытый textarea и execCommand. Возвращает true при успехе.
+ */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
