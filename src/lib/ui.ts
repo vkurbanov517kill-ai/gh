@@ -108,3 +108,17 @@ export function versionColor(v: string): string {
       return 'text-ink-200 bg-ink-700 border-ink-600';
   }
 }
+
+// Фиксированный курс USD → RUB (выбран пользователем: ≈83 ₽ за доллар).
+export const USD_TO_RUB = 83;
+
+/**
+ * Диапазон цены в рублях в компактной форме: «≈46–51К ₽» или «≈46К ₽».
+ * Округление до тысяч, суффикс «К». Вход — цены в долларах (USD),
+ * конвертируются по фиксированному курсу.
+ */
+export function formatPriceRange(lowUsd: number, highUsd: number): string {
+  const lo = Math.round((lowUsd * USD_TO_RUB) / 1000);
+  const hi = Math.round((highUsd * USD_TO_RUB) / 1000);
+  return lo === hi ? `≈${lo}К ₽` : `≈${lo}–${hi}К ₽`;
+}

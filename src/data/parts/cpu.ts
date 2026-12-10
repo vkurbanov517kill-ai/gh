@@ -193,7 +193,7 @@ export const CPU_COMPONENTS: PCComponent[] = [
     priceHigh: 139,
     useCases: ['Budget', 'Gaming'],
     releaseYear: 2022,
-    tagline: '6 ядер Zen 3 за ~120$ — народный чемпион на AM4.',
+    tagline: '6 ядер Zen 3 за ≈10К ₽ — народный чемпион на AM4.',
     icon: 'Cpu',
     architecture: 'Zen 3',
     operatingTemp: 'до 90 °C (Tjmax)',

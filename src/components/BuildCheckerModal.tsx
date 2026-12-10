@@ -1,6 +1,6 @@
 import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench } from 'lucide-react';
 import { type PCComponent, type ComponentCategory, CATEGORIES, loadAll } from '@/data/components';
-import { getIcon, tierLabel, versionLabel } from '@/lib/ui';
+import { getIcon, tierLabel, versionLabel, formatPriceRange } from '@/lib/ui';
 import { type BuildSelection, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -105,7 +105,7 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
               </span>
               {summary.filled > 0 && (
                 <span className="font-mono font-semibold text-accent-glow">
-                  ${summary.priceLow}–${summary.priceHigh}
+                  {formatPriceRange(summary.priceLow, summary.priceHigh)}
                 </span>
               )}
               {summary.filled > 0 && (
@@ -269,7 +269,7 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-medium text-ink-100">{c.brand} {c.name}</div>
-                            <div className="truncate text-xs text-ink-400">${c.priceLow}–${c.priceHigh}</div>
+                            <div className="truncate text-xs text-ink-400">{formatPriceRange(c.priceLow, c.priceHigh)}</div>
                           </div>
                           {isSelected && <Check className="h-4 w-4 text-accent-glow" />}
                         </button>

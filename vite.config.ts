@@ -21,7 +21,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('preact') || id.includes('lucide')) console.log('[chunk]', id);
           // Preact (в т.ч. через алиасы react→preact/compat) — отдельный vendor-чанк
           if (id.includes('preact')) return 'react-vendor';
           if (id.includes('lucide-react')) return 'icons';
