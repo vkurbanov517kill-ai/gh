@@ -1,6 +1,6 @@
 import { X, Check, Minus } from 'lucide-react';
 import { type PCComponent, CATEGORIES } from '@/data/components';
-import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor, componentsLabel } from '@/lib/ui';
 
 interface Props {
   items: PCComponent[];
@@ -25,15 +25,19 @@ export default function CompareModal({ items, onClose }: Props) {
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Сравнение компонентов"
         className="relative w-full max-w-5xl animate-slideUp overflow-hidden rounded-t-3xl border border-ink-700 bg-ink-850 shadow-card sm:animate-scaleIn sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-ink-700 px-6 py-4">
           <h2 className="text-lg font-bold text-ink-50">
-            Сравнение {items.length} компонент{items.length === 1 ? 'а' : 'ов'}
+            Сравнение {items.length} {componentsLabel(items.length)}
           </h2>
           <button
             onClick={onClose}
+            aria-label="Закрыть"
             className="grid h-9 w-9 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-ink-300 transition-colors hover:text-ink-100"
           >
             <X className="h-4 w-4" />
@@ -44,7 +48,7 @@ export default function CompareModal({ items, onClose }: Props) {
           <table className="w-full min-w-[640px] border-collapse">
             <thead className="sticky top-0 z-10 bg-ink-850">
               <tr>
-                <th className="w-40 border-b border-ink-700 px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-ink-500">
+                <th className="w-40 border-b border-ink-700 px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-ink-300">
                   Параметр
                 </th>
                 {items.map((c) => {
@@ -57,7 +61,7 @@ export default function CompareModal({ items, onClose }: Props) {
                           <Icon className="h-4 w-4" />
                         </span>
                         <div>
-                          <div className="text-[10px] uppercase tracking-wider text-ink-500">
+                          <div className="text-[10px] uppercase tracking-wider text-ink-300">
                             {c.brand} · {cat.singular}
                           </div>
                           <div className="text-sm font-semibold leading-tight text-ink-50">{c.name}</div>
@@ -65,11 +69,11 @@ export default function CompareModal({ items, onClose }: Props) {
                       </div>
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
                         {c.facets.version && (
-                          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${versionColor(c.facets.version)}`}>
+                          <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${versionColor(c.facets.version)}`}>
                             {versionLabel(c.facets.version)}
                           </span>
                         )}
-                        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${tierColor(c.priceTier)}`}>
+                        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${tierColor(c.priceTier)}`}>
                           {tierLabel(c.priceTier)}
                         </span>
                       </div>
@@ -136,7 +140,7 @@ export default function CompareModal({ items, onClose }: Props) {
                   <td key={c.id} className="border-b border-l border-ink-700/60 px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
                       {c.useCases.map((u) => (
-                        <span key={u} className="chip pointer-events-none text-[10px]">
+                        <span key={u} className="chip pointer-events-none text-[11px]">
                           {caseLabel(u)}
                         </span>
                       ))}

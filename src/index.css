@@ -5,6 +5,9 @@
    Note: this app toggles the `.light` class; `.dark` is not toggled anywhere,
    so `dark:` rules keep the original (never-active) behavior. */
 @custom-variant dark (&:where(.dark, .dark *));
+/* Light-theme variant — the app toggles `.light` on <html>. `light:` styles apply
+   only in the light theme; base styles target the default dark theme. */
+@custom-variant light (&:where(.light, .light *));
 
 @theme inline {
   --font-sans: 'Inter Variable', 'Inter', sans-serif;
@@ -96,6 +99,13 @@
   --accent-glow: 14 116 144;
   --accent-deep: 21 94 117;
   --accent-dark: 60 105 120;
+}
+
+/* Visible focus ring for keyboard navigation. Unlayered so it overrides utility
+   classes like `focus:outline-none`. */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-glow));
+  outline-offset: 2px;
 }
 
 html {
@@ -190,4 +200,16 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

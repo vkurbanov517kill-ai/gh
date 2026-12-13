@@ -32,6 +32,7 @@ export default function ComparisonTray({ items, onOpen, onRemove, onClear }: Pro
                 <span className="max-w-[140px] truncate text-sm text-ink-100">{c.name}</span>
                 <button
                   onClick={() => onRemove(c.id)}
+                  aria-label={`Убрать ${c.name} из сравнения`}
                   className="grid h-5 w-5 place-items-center rounded text-ink-400 hover:bg-ink-700 hover:text-ink-100"
                 >
                   <X className="h-3 w-3" />

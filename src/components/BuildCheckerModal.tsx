@@ -107,6 +107,9 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Проверка совместимости сборки"
         className="relative w-full max-w-4xl animate-slideUp overflow-hidden rounded-t-3xl border border-ink-700 bg-ink-850 shadow-card sm:animate-scaleIn sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -123,6 +126,7 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
           </div>
           <button
             onClick={onClose}
+            aria-label="Закрыть"
             className="grid h-9 w-9 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-ink-300 transition-colors hover:text-ink-100"
           >
             <X className="h-4 w-4" />
@@ -248,9 +252,9 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
                       <div className="mt-0.5 text-xs text-ink-400">{selected.brand}</div>
                       <div className="mt-1.5 flex items-center gap-2">
                         {selected.facets.version && (
-                          <span className="text-[10px] text-ink-500">{versionLabel(selected.facets.version)}</span>
+                          <span className="text-[10px] text-ink-400">{versionLabel(selected.facets.version)}</span>
                         )}
-                        <span className="text-[10px] text-ink-500">{tierLabel(selected.priceTier)}</span>
+                        <span className="text-[10px] text-ink-400">{tierLabel(selected.priceTier)}</span>
                       </div>
                       <div className="mt-2.5 flex items-center gap-2">
                         <button
@@ -341,6 +345,7 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
               />
               <button
                 onClick={() => { setPickingFor(null); setPickQuery(''); }}
+                aria-label="Закрыть"
                 className="grid h-7 w-7 place-items-center rounded-lg text-ink-400 hover:bg-ink-800 hover:text-ink-100"
               >
                 <X className="h-4 w-4" />

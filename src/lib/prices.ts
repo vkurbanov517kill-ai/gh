@@ -4,7 +4,7 @@ import type { PCComponent } from '@/data/components';
 /**
  * Внешний фид цен (контракт public/prices.json).
  *
- * items[componentId] = { low, high, wasLow, wasHigh } в USD:
+ * items[componentId] = { low, high, wasLow, wasHigh } в тысячах рублей (К ₽):
  *  - low/high  — текущая цена;
  *  - wasLow/wasHigh — обычная цена (базовая для расчёта «снижения»).
  *
@@ -52,6 +52,7 @@ export function loadPriceFeed(): Promise<PriceFeed | null> {
     })
     .catch(() => {
       state = 'error';
+      loading = null; // allow a retry on the next loadPriceFeed() call
       emit();
       return null;
     });
@@ -85,10 +86,10 @@ export function usePriceFeed(): PriceFeed | null {
 }
 
 export interface PriceDrop {
-  /** Текущая цена (USD). */
+  /** Текущая цена (К ₽). */
   currentLow: number;
   currentHigh: number;
-  /** Обычная цена (USD) — база для процента. */
+  /** Обычная цена (К ₽) — база для процента. */
   baseLow: number;
   baseHigh: number;
   /** Величина снижения в процентах (целое). */

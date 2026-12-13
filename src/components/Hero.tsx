@@ -18,7 +18,7 @@ export default function Hero({ onJump }: { onJump: (id: ComponentCategory) => vo
           </span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-xl text-balance leading-relaxed text-ink-300" style={{ fontSize: '20px' }}>
+        <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-300 sm:text-xl">
           Сайт для подбора комплектующих своего домашнего компьютера
         </p>
 

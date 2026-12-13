@@ -77,12 +77,12 @@ export default function CategorySection({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-600 bg-ink-850 text-accent-glow">
+            <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-glow">
               <Icon className="h-5 w-5" strokeWidth={2} />
             </span>
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-ink-50">{category.label}</h2>
-              <p className="mt-0.5 max-w-2xl text-ink-400" style={{ fontSize: '20px' }}>{category.blurb}</p>
+              <p className="mt-0.5 max-w-2xl text-base text-ink-400 sm:text-xl">{category.blurb}</p>
             </div>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function CategorySection({
           const active = filters[key] ?? new Set<string>();
           return (
             <div key={f.key} className="flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-ink-500">
+              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-ink-300">
                 {f.label}:
               </span>
               {f.options.map((opt) => {
@@ -114,6 +114,7 @@ export default function CategorySection({
                   <button
                     key={opt}
                     onClick={() => onToggleFilter(category.id, f.key, opt)}
+                    aria-pressed={isActive}
                     className={`chip ${isActive ? 'chip-active' : ''}`}
                   >
                     {f.key === 'priceTier' ? tierLabel(opt) : f.key === 'version' ? versionLabel(opt) : f.key === 'cores' ? coresLabel(opt) : opt}

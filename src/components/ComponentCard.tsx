@@ -40,21 +40,21 @@ export default function ComponentCard({
         <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-accent-glow transition-transform duration-300 group-hover:scale-105">
           <Icon className="h-5 w-5" strokeWidth={2} />
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {drop && (
             <span
-              className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300"
+              className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-300"
               title={`Цена снизилась на ${drop.pct}%`}
             >
               ↓ −{drop.pct}%
             </span>
           )}
           {component.facets.version && (
-            <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
+            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
               {versionLabel(component.facets.version)}
             </span>
           )}
-          <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
+          <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
             {tierLabel(component.priceTier)}
           </span>
         </div>
@@ -70,18 +70,18 @@ export default function ComponentCard({
 
       {/* Meta chips: year / architecture / temp */}
       <div className="mt-2 flex flex-wrap gap-1.5">
-        <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+        <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[11px] font-medium text-ink-300">
           <Calendar className="h-3 w-3 text-ink-500" />
           {component.releaseYear}
         </span>
         {component.architecture && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[11px] font-medium text-ink-300">
             <Cpu className="h-3 w-3 text-ink-500" />
             <span className="truncate max-w-[120px]">{component.architecture}</span>
           </span>
         )}
         {component.operatingTemp && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[10px] font-medium text-ink-300">
+          <span className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[11px] font-medium text-ink-300">
             <Thermometer className="h-3 w-3 text-ink-500" />
             <span className="truncate max-w-[120px]">{component.operatingTemp}</span>
           </span>
@@ -104,7 +104,7 @@ export default function ComponentCard({
       {/* Use-case tags */}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {component.useCases.slice(0, 3).map((u) => (
-          <span key={u} className="chip pointer-events-none text-[10px]">
+          <span key={u} className="chip pointer-events-none text-[11px]">
             {caseLabel(u)}
           </span>
         ))}
@@ -116,7 +116,7 @@ export default function ComponentCard({
           <button
             onClick={() => onAddToBuild(component)}
             title={inBuild ? 'В сборке — нажмите, чтобы убрать' : 'Добавить в сборку'}
-            className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10px] font-medium transition-all ${
+            className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-[10px] font-medium transition-colors ${
               inBuild
                 ? 'border-accent/50 bg-accent/15 text-accent-glow'
                 : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow'
@@ -130,10 +130,10 @@ export default function ComponentCard({
           onClick={() => onToggleCompare(component.id)}
           disabled={compareDisabled && !inCompare}
           title={inCompare ? 'Убрать из сравнения' : compareDisabled ? 'Сравнение заполнено' : 'Добавить в сравнение'}
-          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1 py-1.5 text-[10px] font-medium transition-all ${
+          className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-2 py-1.5 text-[10px] font-medium transition-colors ${
             inCompare
               ? 'border-accent/50 bg-accent/15 text-accent-glow'
-              : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-ink-500 hover:text-ink-100 disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
+              : 'border-ink-600 bg-ink-800 text-ink-300 hover:border-accent/40 hover:text-accent-glow disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-ink-300'
           }`}
         >
           {inCompare ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Plus className="h-3.5 w-3.5 shrink-0" />}
@@ -141,7 +141,7 @@ export default function ComponentCard({
         </button>
         <button
           onClick={() => onSelect(component)}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-ink-600 bg-ink-800 px-1 py-1.5 text-[10px] font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
+          className="inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-ink-600 bg-ink-800 px-2 py-1.5 text-[10px] font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
         >
           Подробно
         </button>

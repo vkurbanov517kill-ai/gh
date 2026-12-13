@@ -12,12 +12,12 @@ interface Props {
 }
 
 const useCaseColors: Record<UseCase, string> = {
-  Gaming: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
-  Workstation: 'text-violet-300 bg-violet-500/10 border-violet-500/30',
-  Budget: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
-  Flagship: 'text-amber-300 bg-amber-500/10 border-amber-500/30',
-  Streaming: 'text-rose-300 bg-rose-500/10 border-rose-500/30',
-  Creator: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
+  Gaming: 'text-cyan-300 light:text-cyan-700 bg-cyan-500/10 border-cyan-500/30',
+  Workstation: 'text-violet-300 light:text-violet-700 bg-violet-500/10 border-violet-500/30',
+  Budget: 'text-emerald-300 light:text-emerald-700 bg-emerald-500/10 border-emerald-500/30',
+  Flagship: 'text-amber-300 light:text-amber-700 bg-amber-500/10 border-amber-500/30',
+  Streaming: 'text-rose-300 light:text-rose-700 bg-rose-500/10 border-rose-500/30',
+  Creator: 'text-sky-300 light:text-sky-700 bg-sky-500/10 border-sky-500/30',
 };
 
 export default function ComponentModal({ component, onClose, onAddToBuild, inBuild }: Props) {
@@ -33,6 +33,9 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Подробнее: ${component.brand} ${component.name}`}
         className="relative w-full max-w-2xl animate-slideUp overflow-hidden rounded-t-3xl border border-ink-700 bg-ink-850 shadow-card sm:animate-scaleIn sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -54,18 +57,19 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
             </div>
             <button
               onClick={onClose}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-900 text-ink-300 transition-colors hover:text-ink-100"
+              aria-label="Закрыть"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-ink-600 bg-ink-800 text-ink-300 transition-colors hover:text-ink-100"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
           <div className="relative mt-4 flex flex-wrap items-center gap-2">
             {component.facets.version && (
-              <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
+              <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
                 {versionLabel(component.facets.version)}
               </span>
             )}
-            <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
+            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${tierColor(component.priceTier)}`}>
               {tierLabel(component.priceTier)}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-900 px-2.5 py-0.5 text-xs text-ink-300">
@@ -85,7 +89,7 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
               </span>
             )}
             {component.useCases.map((u) => (
-              <span key={u} className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${useCaseColors[u]}`}>
+              <span key={u} className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${useCaseColors[u]}`}>
                 {caseLabel(u)}
               </span>
             ))}
@@ -120,7 +124,7 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-ink-500">Где купить:</span>
+                <span className="text-[11px] text-ink-400">Где купить:</span>
                 <a
                   href={stores.dns}
                   target="_blank"
