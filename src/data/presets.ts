@@ -34,6 +34,7 @@ export const BUILD_PRESETS: BuildPreset[] = [
       psu: 'psu-cx650',
       storage: 'storage-crucial-p3plus',
       monitor: 'monitor-vg249q1a',
+      paste: 'paste-mx4',
     },
   },
   {
@@ -52,6 +53,7 @@ export const BUILD_PRESETS: BuildPreset[] = [
       psu: 'psu-focus-plus-platinum-750',
       storage: 'storage-sn850x-1tb',
       monitor: 'monitor-odyssey-g7',
+      paste: 'paste-mx6',
     },
   },
   {
@@ -70,6 +72,7 @@ export const BUILD_PRESETS: BuildPreset[] = [
       psu: 'psu-rm850x',
       storage: 'storage-990pro-2tb',
       monitor: 'monitor-aw3423dw',
+      paste: 'paste-kryonaut',
     },
   },
   {
@@ -88,6 +91,7 @@ export const BUILD_PRESETS: BuildPreset[] = [
       psu: 'psu-prime-tx-1000',
       storage: 'storage-990pro-2tb',
       monitor: 'monitor-27gr95qe',
+      paste: 'paste-kryonaut-extreme',
     },
   },
 ];

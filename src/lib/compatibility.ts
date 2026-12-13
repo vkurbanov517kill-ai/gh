@@ -1,4 +1,4 @@
-import { type PCComponent, type ComponentCategory } from '@/data/components';
+import { type PCComponent, type ComponentCategory, CATEGORIES } from '@/data/components';
 
 export type CheckStatus = 'ok' | 'warn' | 'error';
 
@@ -252,7 +252,7 @@ export function checkCompatibility(build: BuildSelection): CheckResult[] {
 
 export function getSummary(build: BuildSelection): { filled: number; total: number; priceLow: number; priceHigh: number } {
   const filled = Object.values(build).filter(Boolean).length;
-  const total = 9;
+  const total = CATEGORIES.length;
   const priceLow = Object.values(build).reduce((sum, c) => sum + (c?.priceLow ?? 0), 0);
   const priceHigh = Object.values(build).reduce((sum, c) => sum + (c?.priceHigh ?? 0), 0);
   return { filled, total, priceLow, priceHigh };

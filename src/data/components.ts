@@ -9,7 +9,8 @@ export type ComponentCategory =
   | 'psu'
   | 'cooler'
   | 'case'
-  | 'monitor';
+  | 'monitor'
+  | 'paste';
 
 export type UseCase = 'Gaming' | 'Workstation' | 'Budget' | 'Flagship' | 'Streaming' | 'Creator';
 
@@ -74,7 +75,7 @@ export const USE_CASE_LABELS: Record<UseCase, string> = {
   Creator: 'Контент',
 };
 
-export const TOTAL_COMPONENTS = 129;
+export const TOTAL_COMPONENTS = 139;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -206,6 +207,19 @@ export const CATEGORIES: CategoryMeta[] = [
       { key: 'priceTier', label: 'Класс', options: ['budget', 'mid', 'high', 'flagship'] },
     ],
   },
+  {
+    id: 'paste',
+    label: 'Термопаста',
+    singular: 'Термопаста',
+    blurb: 'То, что часто забывают, но от чего зависит температура всего ПК. Теплопроводность, состав и долговечность',
+    icon: 'Syringe',
+    accent: 'from-orange-500/20 to-amber-500/10',
+    count: 10,
+    filters: [
+      { key: 'brand', label: 'Бренд', options: ['Arctic', 'Noctua', 'Thermal Grizzly', 'Corsair', 'GD Timer', 'Zalman', 'DeepCool'] },
+      { key: 'priceTier', label: 'Класс', options: ['budget', 'mid', 'high', 'flagship'] },
+    ],
+  },
 ];
 
 // ─── Ленивая загрузка данных категорий ────────────────────────────────────
@@ -223,6 +237,7 @@ const PART_LOADERS: Record<ComponentCategory, () => Promise<PCComponent[]>> = {
   cooler: () => import('./parts/cooler').then((m) => m.COOLER_COMPONENTS),
   case: () => import('./parts/case').then((m) => m.CASE_COMPONENTS),
   monitor: () => import('./parts/monitor').then((m) => m.MONITOR_COMPONENTS),
+  paste: () => import('./parts/paste').then((m) => m.PASTE_COMPONENTS),
 };
 
 const categoryCache = new Map<ComponentCategory, PCComponent[]>();

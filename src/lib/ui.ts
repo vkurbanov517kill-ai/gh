@@ -8,6 +8,7 @@ import {
   Fan,
   Box,
   Monitor,
+  Syringe,
   type LucideIcon,
 } from 'lucide-react';
 import { type UseCase } from '@/data/components';
@@ -22,6 +23,7 @@ const ICONS: Record<string, LucideIcon> = {
   Fan,
   Box,
   Monitor,
+  Syringe,
 };
 
 export function getIcon(name: string): LucideIcon {
