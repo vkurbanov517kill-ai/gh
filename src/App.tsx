@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react';
-import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon, TrendingDown } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon, TrendingDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CATEGORIES, TOTAL_COMPONENTS, loadAll, findComponent, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import { usePriceFeed, countDrops } from '@/lib/prices';
@@ -194,6 +194,38 @@ export default function App() {
     });
   };
 
+  // Прокрутка панели категорий стрелками ←/→ в хедере
+  const navRef = useRef<HTMLDivElement>(null);
+  const [navScroll, setNavScroll] = useState({ left: false, right: false });
+
+  const updateNavScroll = useCallback(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const left = el.scrollLeft > 1;
+    const right = el.scrollLeft < max - 1;
+    setNavScroll((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  }, []);
+
+  useEffect(() => {
+    const el = navRef.current;
+    updateNavScroll();
+    if (!el) return;
+    el.addEventListener('scroll', updateNavScroll, { passive: true });
+    window.addEventListener('resize', updateNavScroll);
+    return () => {
+      el.removeEventListener('scroll', updateNavScroll);
+      window.removeEventListener('resize', updateNavScroll);
+    };
+  }, [updateNavScroll]);
+
+  const scrollNav = useCallback((dir: number) => {
+    const el = navRef.current;
+    if (!el) return;
+    const amount = Math.max(240, el.clientWidth * 0.75);
+    el.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  }, []);
+
   return (
     <div className="relative min-h-screen">
       <div className="app-backdrop" />
@@ -216,17 +248,40 @@ export default function App() {
             </span>
           </button>
 
-          <nav className="ml-4 hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => scrollToCategory(cat.id)}
-                className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-100"
-              >
-                {cat.label}
-              </button>
-            ))}
-          </nav>
+          <div className="ml-4 hidden min-w-0 flex-1 items-center gap-1.5 lg:flex">
+            <button
+              onClick={() => scrollNav(-1)}
+              disabled={!navScroll.left}
+              aria-label="Прокрутить категории влево"
+              title="Прокрутить влево"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 disabled:opacity-30 disabled:hover:border-ink-700 disabled:hover:text-ink-300"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <nav
+              ref={navRef}
+              className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => scrollToCategory(cat.id)}
+                  className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-100"
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </nav>
+            <button
+              onClick={() => scrollNav(1)}
+              disabled={!navScroll.right}
+              aria-label="Прокрутить категории вправо"
+              title="Прокрутить вправо"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink-700 bg-ink-850 text-ink-300 transition-colors hover:border-ink-600 hover:text-ink-100 disabled:opacity-30 disabled:hover:border-ink-700 disabled:hover:text-ink-300"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
 
           <div className="ml-auto flex items-center gap-2">
             <button
@@ -235,9 +290,6 @@ export default function App() {
             >
               <Search className="h-4 w-4" />
               <span className="hidden sm:inline">Поиск компонентов…</span>
-              <kbd className="ml-2 hidden rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 text-[10px] text-ink-400 sm:inline">
-                /
-              </kbd>
             </button>
             <button
               onClick={() => setShowBuild(true)}

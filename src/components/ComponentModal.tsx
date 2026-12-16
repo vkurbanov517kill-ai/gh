@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
-import { X, Cpu, Thermometer, Wrench, Check, ExternalLink } from 'lucide-react';
+import { X, Cpu, Thermometer, Wrench, Check, ExternalLink, Star } from 'lucide-react';
 import { type PCComponent, CATEGORIES, type UseCase } from '@/data/components';
 import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor, formatPriceRange, storeSearchUrls } from '@/lib/ui';
 import { usePriceFeed, priceDrop } from '@/lib/prices';
@@ -64,6 +64,12 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
             </button>
           </div>
           <div className="relative mt-4 flex flex-wrap items-center gap-2">
+            {component.popular && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-300 light:text-amber-700">
+                <Star className="h-3 w-3" />
+                Народный выбор
+              </span>
+            )}
             {component.facets.version && (
               <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${versionColor(component.facets.version)}`}>
                 {versionLabel(component.facets.version)}

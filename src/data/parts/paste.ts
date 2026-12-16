@@ -13,6 +13,7 @@ export const PASTE_COMPONENTS: PCComponent[] = [
     useCases: ['Budget', 'Gaming'],
     releaseYear: 2009,
     tagline: 'Вечная классика: диэлектрик, не засыхает годами, идеальна для первого нанесения.',
+    popular: true,
     icon: 'Syringe',
     operatingTemp: '-50…+200 °C',
     facets: { brand: 'Arctic', priceTier: 'budget' },

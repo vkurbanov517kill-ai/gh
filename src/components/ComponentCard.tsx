@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
-import { Check, Hammer, Calendar, Cpu, Thermometer, Plus } from 'lucide-react';
+import { Check, Hammer, Calendar, Cpu, Thermometer, Plus, Star } from 'lucide-react';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
 import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
 import { usePriceFeed, priceDrop } from '@/lib/prices';
@@ -41,6 +41,15 @@ export default function ComponentCard({
           <Icon className="h-5 w-5" strokeWidth={2} />
         </span>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          {component.popular && (
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-300 light:text-amber-700"
+              title="Народный выбор — популярная позиция для массовых сборок"
+            >
+              <Star className="h-3 w-3" />
+              Народный выбор
+            </span>
+          )}
           {drop && (
             <span
               className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-300"

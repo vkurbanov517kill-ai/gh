@@ -35,6 +35,8 @@ export interface PCComponent {
   architecture?: string;
   /** Рабочий температурный диапазон в °C (макс. допустимая температура под нагрузкой). Пустая строка — не применимо. */
   operatingTemp?: string;
+  /** Отметка «Народный выбор» — популярная позиция для массовых/бюджетных сборок. */
+  popular?: boolean;
   /** Filterable key/value facets used for per-category filtering. */
   facets: Record<string, string>;
   icon: string; // lucide-react icon name
