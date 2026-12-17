@@ -1,4 +1,4 @@
-import { GitCompareArrows, X, Trash2 } from 'lucide-react';
+import { GitCompareArrows, X, Trash2 } from '@/icons';
 import { type PCComponent, CATEGORIES } from '@/data/components';
 import { getIcon } from '@/lib/ui';
 

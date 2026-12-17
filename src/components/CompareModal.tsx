@@ -1,4 +1,4 @@
-import { X, Check, Minus } from 'lucide-react';
+import { X, Check, Minus } from '@/icons';
 import { type PCComponent, CATEGORIES } from '@/data/components';
 import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor, componentsLabel } from '@/lib/ui';
 

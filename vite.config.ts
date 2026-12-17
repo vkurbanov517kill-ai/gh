@@ -23,7 +23,6 @@ export default defineConfig({
         manualChunks(id) {
           // Preact (в т.ч. через алиасы react→preact/compat) — отдельный vendor-чанк
           if (id.includes('preact')) return 'react-vendor';
-          if (id.includes('lucide-react')) return 'icons';
           if (!id.includes('node_modules')) return;
         },
       },

@@ -1,12 +1,14 @@
-// WikiPC service worker v4 — офлайн-оболочка + пре-кэш + кэш фида цен.
-const VERSION = 'v4';
+// WikiPC service worker v5 — офлайн-оболочка + пре-кэш + кэш фида цен.
+const VERSION = 'v5';
 const SHELL_CACHE = `wikipc-shell-${VERSION}`;
 const ASSET_CACHE = `wikipc-assets-${VERSION}`;
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
-// Пре-кэш: сама страница-оболочка, офлайн-страница и статичные ресурсы.
+// Пре-кэш: сама страница-оболочка, офлайн-страница и favicon.
+// og-image.png НЕ пре-кэшируем: он нужен только соц. краулерам (og:/twitter:),
+// на сайте не отображается, и его 52 KB не должны качаться при первом визите.
 // Хэш-ассеты (/assets/*) кэшируются лениво при первом запросе (см. fetch).
-const PRECACHE = ['./', './offline.html', './favicon.svg', './og-image.png'];
+const PRECACHE = ['./', './offline.html', './favicon.svg'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

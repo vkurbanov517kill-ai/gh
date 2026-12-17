@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react';
-import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon, TrendingDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Plus, Cpu, Wrench, Sun, Moon, TrendingDown, ChevronLeft, ChevronRight } from '@/icons';
 import { CATEGORIES, TOTAL_COMPONENTS, loadAll, findComponent, type ComponentCategory, type PCComponent } from '@/data/components';
 import { getIcon, tierLabel } from '@/lib/ui';
 import { usePriceFeed, countDrops } from '@/lib/prices';

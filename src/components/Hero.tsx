@@ -1,4 +1,4 @@
-import { Sparkles, Layers } from 'lucide-react';
+import { Sparkles, Layers } from '@/icons';
 import { CATEGORIES, TOTAL_COMPONENTS, type ComponentCategory } from '@/data/components';
 
 export default function Hero({ onJump }: { onJump: (id: ComponentCategory) => void }) {

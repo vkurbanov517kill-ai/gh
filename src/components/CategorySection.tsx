@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
 import { useEffect, useMemo, useState } from 'react';
-import { X, RotateCcw } from 'lucide-react';
+import { X, RotateCcw } from '@/icons';
 import { type CategoryMeta, type PCComponent, loadCategory } from '@/data/components';
 import { getIcon, tierLabel, versionLabel, coresLabel } from '@/lib/ui';
 import { usePriceFeed, priceDrop } from '@/lib/prices';

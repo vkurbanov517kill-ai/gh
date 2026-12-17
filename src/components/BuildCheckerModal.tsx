@@ -1,4 +1,4 @@
-import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench, Share2, ArrowRight, Sparkles } from 'lucide-react';
+import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench, Share2, ArrowRight, Sparkles } from '@/icons';
 import { type PCComponent, type ComponentCategory, CATEGORIES, loadAll } from '@/data/components';
 import { getIcon, tierLabel, versionLabel, formatPriceRange, copyText } from '@/lib/ui';
 import { type BuildSelection, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';

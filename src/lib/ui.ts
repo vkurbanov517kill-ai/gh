@@ -9,11 +9,11 @@ import {
   Box,
   Monitor,
   Syringe,
-  type LucideIcon,
-} from 'lucide-react';
+  type IconComp,
+} from '@/icons';
 import { type UseCase } from '@/data/components';
 
-const ICONS: Record<string, LucideIcon> = {
+const ICONS: Record<string, IconComp> = {
   Cpu,
   MonitorPlay,
   CircuitBoard,
@@ -26,7 +26,7 @@ const ICONS: Record<string, LucideIcon> = {
   Syringe,
 };
 
-export function getIcon(name: string): LucideIcon {
+export function getIcon(name: string): IconComp {
   return ICONS[name] ?? Cpu;
 }
 

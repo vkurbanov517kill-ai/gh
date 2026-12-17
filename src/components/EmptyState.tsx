@@ -1,4 +1,4 @@
-import { SearchX, RotateCcw } from 'lucide-react';
+import { SearchX, RotateCcw } from '@/icons';
 
 export default function EmptyState({ onReset }: { onReset?: () => void }) {
   return (
