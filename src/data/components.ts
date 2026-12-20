@@ -122,6 +122,7 @@ export const CATEGORIES: CategoryMeta[] = [
     filters: [
       { key: 'brand', label: 'Бренд', options: ['ASUS', 'MSI', 'Gigabyte', 'ASRock'] },
       { key: 'chipset', label: 'Чипсет', options: ['Z790', 'B760', 'X670E', 'B650', 'B550'] },
+      { key: 'socket', label: 'Сокет', options: ['LGA1700', 'AM5', 'AM4'] },
       { key: 'priceTier', label: 'Класс', options: ['budget', 'mid', 'high', 'flagship'] },
     ],
   },

@@ -14,7 +14,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'Флагманская Z790 с 20+1 фазами питания и PCIe 5.0.',
     icon: 'CircuitBoard',
-    facets: { brand: 'ASUS', chipset: 'Z790', priceTier: 'flagship' },
+    facets: { brand: 'ASUS', chipset: 'Z790', socket: 'LGA1700', priceTier: 'flagship' },
     specs: [
       { label: 'Чипсет', value: 'Intel Z790' },
       { label: 'Сокет', value: 'LGA1700' },
@@ -38,7 +38,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Компактная ITX B760 с Wi-Fi 6E и достойной VRM.',
     icon: 'CircuitBoard',
-    facets: { brand: 'MSI', chipset: 'B760', priceTier: 'mid' },
+    facets: { brand: 'MSI', chipset: 'B760', socket: 'LGA1700', priceTier: 'mid' },
     specs: [
       { label: 'Чипсет', value: 'Intel B760' },
       { label: 'Сокет', value: 'LGA1700' },
@@ -62,7 +62,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'X670E с PCIe 5.0 для GPU и M.2, плюс Wi-Fi 6E.',
     icon: 'CircuitBoard',
-    facets: { brand: 'Gigabyte', chipset: 'X670E', priceTier: 'high' },
+    facets: { brand: 'Gigabyte', chipset: 'X670E', socket: 'AM5', priceTier: 'high' },
     specs: [
       { label: 'Чипсет', value: 'AMD X670E' },
       { label: 'Сокет', value: 'AM5' },
@@ -86,7 +86,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'Доступная AM5 с PCIe 5.0 M.2.',
     icon: 'CircuitBoard',
-    facets: { brand: 'ASRock', chipset: 'B650', priceTier: 'mid' },
+    facets: { brand: 'ASRock', chipset: 'B650', socket: 'AM5', priceTier: 'mid' },
     specs: [
       { label: 'Чипсет', value: 'AMD B650' },
       { label: 'Сокет', value: 'AM5' },
@@ -110,7 +110,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2020,
     tagline: 'Рабочая лошадка AM4 — 2.5 Гбит/с и PCIe 4.0 по-честному.',
     icon: 'CircuitBoard',
-    facets: { brand: 'MSI', chipset: 'B550', priceTier: 'budget' },
+    facets: { brand: 'MSI', chipset: 'B550', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Чипсет', value: 'AMD B550' },
       { label: 'Сокет', value: 'AM4' },
@@ -134,7 +134,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: 'Надёжная Z790 с тремя M.2 и Wi-Fi 6E.',
     icon: 'CircuitBoard',
-    facets: { brand: 'ASUS', chipset: 'Z790', priceTier: 'high' },
+    facets: { brand: 'ASUS', chipset: 'Z790', socket: 'LGA1700', priceTier: 'high' },
     specs: [
       { label: 'Чипсет', value: 'Intel Z790' },
       { label: 'Сокет', value: 'LGA1700' },
@@ -158,7 +158,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Компактная AM5-плата с Wi-Fi 6E, PCIe 4.0 и двумя M.2 — основа компактной сборки.',
     icon: 'CircuitBoard',
-    facets: { brand: 'Gigabyte', chipset: 'B650', priceTier: 'mid' },
+    facets: { brand: 'Gigabyte', chipset: 'B650', socket: 'AM5', priceTier: 'mid' },
     specs: [
       { label: 'Чипсет', value: 'AMD B650' },
       { label: 'Сокет', value: 'AM5' },
@@ -182,7 +182,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2023,
     tagline: 'Крепкая Micro-ATX на B760 с DDR5, Wi-Fi 6E и честным VRM для i5/i7.',
     icon: 'CircuitBoard',
-    facets: { brand: 'MSI', chipset: 'B760', priceTier: 'mid' },
+    facets: { brand: 'MSI', chipset: 'B760', socket: 'LGA1700', priceTier: 'mid' },
     specs: [
       { label: 'Чипсет', value: 'Intel B760' },
       { label: 'Сокет', value: 'LGA1700' },
@@ -206,7 +206,7 @@ export const MOTHERBOARD_COMPONENTS: PCComponent[] = [
     releaseYear: 2020,
     tagline: 'Бюджетный Micro-ATX на B550 — честный PCIe 4.0 и 4 слота памяти.',
     icon: 'CircuitBoard',
-    facets: { brand: 'ASRock', chipset: 'B550', priceTier: 'budget' },
+    facets: { brand: 'ASRock', chipset: 'B550', socket: 'AM4', priceTier: 'budget' },
     specs: [
       { label: 'Чипсет', value: 'AMD B550' },
       { label: 'Сокет', value: 'AM4' },
