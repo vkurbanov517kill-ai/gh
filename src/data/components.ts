@@ -77,7 +77,7 @@ export const USE_CASE_LABELS: Record<UseCase, string> = {
   Creator: 'Контент',
 };
 
-export const TOTAL_COMPONENTS = 140;
+export const TOTAL_COMPONENTS = 144;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -102,11 +102,11 @@ export const CATEGORIES: CategoryMeta[] = [
     blurb: 'Пиксели и кадры — главный фактор игровой производительности и скорости рендера',
     icon: 'MonitorPlay',
     accent: 'from-emerald-500/20 to-cyan-500/10',
-    count: 51,
+    count: 55,
     filters: [
-      { key: 'series', label: 'Серия', options: ['RTX 50', 'RTX 40', 'RTX 30', 'RTX 20', 'RX 90', 'RX 70', 'Arc B', 'Arc A'] },
+      { key: 'series', label: 'Серия', options: ['RTX 50', 'RTX 40', 'RTX 30', 'RTX 20', 'GTX 16', 'GTX 10', 'RX 90', 'RX 70', 'Arc B', 'Arc A'] },
       { key: 'brand', label: 'Бренд', options: ['NVIDIA', 'AMD', 'Intel'] },
-      { key: 'vram', label: 'Видеопамять', options: ['6 GB', '8 GB', '10 GB', '11 GB', '12 GB', '16 GB', '18 GB', '24 GB', '32 GB'] },
+      { key: 'vram', label: 'Видеопамять', options: ['6 GB', '8 GB', '10 GB', '11 GB', '12 GB', '16 GB', '24 GB', '32 GB'] },
       { key: 'version', label: 'Версия', options: ['desktop', 'mobile'] },
       { key: 'priceTier', label: 'Класс', options: ['budget', 'mid', 'high', 'flagship'] },
     ],
