@@ -63,7 +63,7 @@ export const MONITOR_COMPONENTS: PCComponent[] = [
     priceLow: 46,
     priceHigh: 54,
     useCases: ['Gaming', 'Creator'],
-    releaseYear: 2022,
+    releaseYear: 2020,
     tagline: '32" 1440p 240 Гц VA — высокая частота в 1440p с изгибом.',
     icon: 'Monitor',
     architecture: 'VA (изогнутая)',

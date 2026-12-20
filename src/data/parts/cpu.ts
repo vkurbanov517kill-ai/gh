@@ -65,7 +65,7 @@ export const CPU_COMPONENTS: PCComponent[] = [
     releaseYear: 2024,
     tagline: '4 ядра, 4.7 ГГц — игровой начальный уровень без излишеств.',
     icon: 'Cpu',
-    architecture: 'Raptor Lake Refresh',
+    architecture: 'Alder Lake',
     operatingTemp: 'до 100 °C (Tjunction)',
     facets: { brand: 'Intel', socket: 'LGA1700', priceTier: 'budget' },
     specs: [
@@ -73,7 +73,7 @@ export const CPU_COMPONENTS: PCComponent[] = [
       { label: 'Базовая частота', value: '3.5 ГГц' },
       { label: 'Турбобуст', value: '4.7 ГГц' },
       { label: 'Кэш L3', value: '12 МБ' },
-      { label: 'TDP', value: '65 Вт' },
+      { label: 'TDP', value: '60/110 Вт' },
       { label: 'Сокет', value: 'LGA1700' },
       { label: 'Память', value: 'DDR5-4800 / DDR4-3200' },
       { label: 'Встроенная графика', value: 'UHD 730' },
@@ -695,7 +695,7 @@ export const CPU_COMPONENTS: PCComponent[] = [
     releaseYear: 2022,
     tagline: '6 ядер Zen 3 по цене бюджетника — самый народный чип AM4.',
     icon: 'Cpu',
-    architecture: 'Zen 3 (Vermeer)',
+    architecture: 'Zen 3 (Cezanne)',
     operatingTemp: 'до 90 °C (Tjmax)',
     facets: { brand: 'AMD', socket: 'AM4', priceTier: 'budget' },
     specs: [
@@ -812,7 +812,7 @@ export const CPU_COMPONENTS: PCComponent[] = [
       { label: 'TDP', value: '65 Вт' },
       { label: 'Сокет', value: 'AM5' },
       { label: 'Память', value: 'DDR5-5200' },
-      { label: 'Встроенная графика', value: 'Radeon 740M' },
+      { label: 'Встроенная графика', value: 'Нет' },
     ],
   }
 ];

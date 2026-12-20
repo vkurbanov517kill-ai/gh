@@ -22,7 +22,7 @@ export const STORAGE_COMPONENTS: PCComponent[] = [
       { label: 'Чтение', value: '7 450 МБ/с' },
       { label: 'Запись', value: '6 900 МБ/с' },
       { label: 'Контроллер', value: 'Samsung Pascal' },
-      { label: 'NAND', value: 'V-NAND TLC (7-е пок.)' },
+      { label: 'NAND', value: 'V-NAND TLC (176 слоёв)' },
       { label: 'Ресурс (TBW)', value: '1 200 TBW' },
       { label: 'Форм-фактор', value: 'M.2 2280' },
     ],

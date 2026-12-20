@@ -77,7 +77,7 @@ export const USE_CASE_LABELS: Record<UseCase, string> = {
   Creator: 'Контент',
 };
 
-export const TOTAL_COMPONENTS = 144;
+export const TOTAL_COMPONENTS = 142;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -102,7 +102,7 @@ export const CATEGORIES: CategoryMeta[] = [
     blurb: 'Пиксели и кадры — главный фактор игровой производительности и скорости рендера',
     icon: 'MonitorPlay',
     accent: 'from-emerald-500/20 to-cyan-500/10',
-    count: 55,
+    count: 53,
     filters: [
       { key: 'series', label: 'Серия', options: ['RTX 50', 'RTX 40', 'RTX 30', 'RTX 20', 'GTX 16', 'GTX 10', 'RX 90', 'RX 70', 'Arc B', 'Arc A'] },
       { key: 'brand', label: 'Бренд', options: ['NVIDIA', 'AMD', 'Intel'] },
