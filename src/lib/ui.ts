@@ -131,15 +131,15 @@ export function formatPriceRange(lowK: number, highK: number): string {
 }
 
 /**
- * Поисковые ссылки на магазины (DNS и Ситилинк) по названию модели.
+ * Поисковые ссылки на магазины (DNS и Яндекс.Маркет) по названию модели.
  * Прямых ссылок на товары в каталоге нет, поэтому используем поиск магазина —
  * такие ссылки не устаревают и всегда ведут к актуальной выдаче.
  */
-export function storeSearchUrls(name: string): { dns: string; citilink: string } {
+export function storeSearchUrls(name: string): { dns: string; market: string } {
   const q = encodeURIComponent(name.trim());
   return {
     dns: `https://www.dns-shop.ru/search/?q=${q}`,
-    citilink: `https://www.citilink.ru/search/?q=${q}`,
+    market: `https://market.yandex.ru/search?text=${q}`,
   };
 }
 

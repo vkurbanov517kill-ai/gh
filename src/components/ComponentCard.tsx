@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/static-components -- getIcon() это lookup существующего компонента из таблицы ICONS, а не создание компонента в рендере (false positive правила) */
-import { Check, Hammer, Calendar, Cpu, Thermometer, Plus, Star } from '@/icons';
+import { Check, Hammer, Calendar, Cpu, Thermometer, Plus, Star, ExternalLink } from '@/icons';
 import { type PCComponent, type CategoryMeta } from '@/data/components';
-import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor } from '@/lib/ui';
+import { getIcon, tierColor, tierLabel, caseLabel, versionLabel, versionColor, storeSearchUrls } from '@/lib/ui';
 import { usePriceFeed, priceDrop } from '@/lib/prices';
 
 interface Props {
@@ -28,6 +28,7 @@ export default function ComponentCard({
   const Icon = getIcon(category.icon);
   const feed = usePriceFeed();
   const drop = priceDrop(component, feed);
+  const stores = storeSearchUrls(component.name);
 
   return (
     <div
@@ -95,6 +96,24 @@ export default function ComponentCard({
             <span className="truncate max-w-[120px]">{component.operatingTemp}</span>
           </span>
         )}
+        <a
+          href={stores.dns}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Искать в DNS"
+          className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[11px] font-medium text-ink-300 transition-colors hover:border-accent/40 hover:text-accent-glow"
+        >
+          DNS <ExternalLink className="h-2.5 w-2.5 text-ink-500" />
+        </a>
+        <a
+          href={stores.market}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Искать в Яндекс.Маркете"
+          className="inline-flex items-center gap-1 rounded-md border border-ink-700 bg-ink-800/60 px-1.5 py-0.5 text-[11px] font-medium text-ink-300 transition-colors hover:border-accent/40 hover:text-accent-glow"
+        >
+          Маркет <ExternalLink className="h-2.5 w-2.5 text-ink-500" />
+        </a>
       </div>
 
       {/* Tagline */}

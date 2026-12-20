@@ -1,7 +1,7 @@
 import { X, Check, AlertTriangle, AlertCircle, Plus, Trash2, Wrench, Share2, ArrowRight, Sparkles } from '@/icons';
 import { type PCComponent, type ComponentCategory, CATEGORIES, loadAll } from '@/data/components';
 import { getIcon, tierLabel, versionLabel, formatPriceRange, copyText } from '@/lib/ui';
-import { type BuildSelection, type CheckStatus, checkCompatibility, getSummary } from '@/lib/compatibility';
+import { type BuildSelection, type CheckStatus, checkCompatibility, findReplacements, getSummary } from '@/lib/compatibility';
 import { BUILD_PRESETS, type BuildPreset } from '@/data/presets';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -293,6 +293,10 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
                 {checks.map((check, i) => {
                   const meta = STATUS_META[check.status];
                   const Icon = meta.icon;
+                  const repl =
+                    check.status === 'error' && allComponents
+                      ? findReplacements(check, build, allComponents)
+                      : [];
                   return (
                     <div
                       key={i}
@@ -302,6 +306,25 @@ export default function BuildCheckerModal({ build, onClose, onSetPart, onClearPa
                       <div className="min-w-0 flex-1">
                         <span className={`text-sm font-medium ${meta.color}`}>{meta.label}</span>
                         <span className="ml-2 text-sm text-ink-200">{check.message}</span>
+                        {repl.length > 0 && (
+                          <div className="mt-2 space-y-1.5">
+                            {repl.map((opt, j) => (
+                              <div key={j} className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-xs font-medium text-ink-300">{opt.label}:</span>
+                                {opt.candidates.map((cand) => (
+                                  <button
+                                    key={cand.id}
+                                    onClick={() => onSetPart(opt.target, cand)}
+                                    title={`Заменить на ${cand.brand} ${cand.name} — ${formatPriceRange(cand.priceLow, cand.priceHigh)}`}
+                                    className="chip text-[11px]"
+                                  >
+                                    {cand.name} · {formatPriceRange(cand.priceLow, cand.priceHigh)}
+                                  </button>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   );

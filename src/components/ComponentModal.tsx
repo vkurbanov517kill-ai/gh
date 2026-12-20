@@ -140,12 +140,12 @@ export default function ComponentModal({ component, onClose, onAddToBuild, inBui
                   DNS <ExternalLink className="h-3 w-3" />
                 </a>
                 <a
-                  href={stores.citilink}
+                  href={stores.market}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-ink-600 bg-ink-800 px-3 py-1.5 text-xs font-medium text-ink-200 transition-colors hover:border-accent/40 hover:text-accent-glow"
                 >
-                  Ситилинк <ExternalLink className="h-3 w-3" />
+                  Маркет <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>

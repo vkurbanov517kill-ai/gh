@@ -250,6 +250,78 @@ export function checkCompatibility(build: BuildSelection): CheckResult[] {
   return results;
 }
 
+export interface ReplacementOption {
+  /** Категория, которую пользователь оставляет. */
+  keep: ComponentCategory;
+  /** Категория, компонент которой нужно заменить. */
+  target: ComponentCategory;
+  /** Короткая подпись для UI. */
+  label: string;
+  /** Подходящие кандидаты (отсортированы по близости цены, не более 3). */
+  candidates: PCComponent[];
+}
+
+/**
+ * Подбирает замены для ошибки совместимости: оставляет один компонент
+ * из пары и предлагает из каталога совместимые варианты для второго.
+ * Пока покрывает сокеты (CPU↔плата) и тип памяти (CPU/плата↔RAM).
+ */
+export function findReplacements(
+  result: CheckResult,
+  build: BuildSelection,
+  all: PCComponent[],
+): ReplacementOption[] {
+  if (result.status !== 'error') return [];
+  const opts: ReplacementOption[] = [];
+  const has = (c: ComponentCategory) => result.parts.includes(c);
+
+  // CPU ↔ материнская плата: сокет
+  if (has('cpu') && has('motherboard')) {
+    const cpu = build.cpu;
+    const mb = build.motherboard;
+    const cpuSocket = cpu ? extractSocket(cpu) : undefined;
+    const mbSocket = mb ? extractSocket(mb) : undefined;
+    if (cpu && cpuSocket) {
+      const ref = mb?.priceLow ?? 0;
+      const candidates = all
+        .filter((c) => c.category === 'motherboard' && c.facets.socket === cpuSocket)
+        .sort((a, b) => Math.abs(a.priceLow - ref) - Math.abs(b.priceLow - ref))
+        .slice(0, 3);
+      if (candidates.length) {
+        opts.push({ keep: 'cpu', target: 'motherboard', label: `Оставить процессор → плата (${cpuSocket})`, candidates });
+      }
+    }
+    if (mb && mbSocket) {
+      const ref = cpu?.priceLow ?? 0;
+      const candidates = all
+        .filter((c) => c.category === 'cpu' && c.facets.socket === mbSocket)
+        .sort((a, b) => Math.abs(a.priceLow - ref) - Math.abs(b.priceLow - ref))
+        .slice(0, 3);
+      if (candidates.length) {
+        opts.push({ keep: 'motherboard', target: 'cpu', label: `Оставить плату → процессор (${mbSocket})`, candidates });
+      }
+    }
+  }
+
+  // CPU/плата ↔ RAM: тип памяти
+  if (has('ram') && (has('cpu') || has('motherboard'))) {
+    const src = build.cpu ?? build.motherboard;
+    const required = src ? extractMemoryType(src)[0] : undefined;
+    if (src && required) {
+      const candidates = all
+        .filter((c) => c.category === 'ram' && c.facets.type === required)
+        .sort((a, b) => a.priceLow - b.priceLow)
+        .slice(0, 3);
+      if (candidates.length) {
+        const keepLabel = src.category === 'cpu' ? 'процессор' : 'плату';
+        opts.push({ keep: src.category, target: 'ram', label: `Оставить ${keepLabel} → память (${required})`, candidates });
+      }
+    }
+  }
+
+  return opts;
+}
+
 export function getSummary(build: BuildSelection): { filled: number; total: number; priceLow: number; priceHigh: number } {
   const filled = Object.values(build).filter(Boolean).length;
   const total = CATEGORIES.length;
