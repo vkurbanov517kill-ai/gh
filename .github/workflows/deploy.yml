@@ -1,4 +1,4 @@
-name: Deploy Vite site to Pages
+name: Deploy static site to Pages
 
 on:
   push:
@@ -16,14 +16,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Install dependencies
-        run: npm install
-      - name: Build
-        run: npm run build
+      - name: Assemble static bundle
+        run: |
+          mkdir -p dist
+          cp index.html favicon.svg og-image.png prices.json offline.html sw.js dist/
+          cp -r css js fonts dist/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
