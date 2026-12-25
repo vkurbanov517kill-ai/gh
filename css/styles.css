@@ -288,7 +288,7 @@ ul { list-style: none; }
 
 /* Секции */
 .sections { margin-top: 64px; display: grid; gap: 80px; }
-.cat-wrap { scroll-margin-top: 80px; }
+.cat-wrap { scroll-margin-top: 80px; content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 .sec-head { display: flex; flex-direction: column; gap: 16px; }
 .sec-head-left { display: flex; align-items: center; gap: 12px; }
 .sec-head-left h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-50); }

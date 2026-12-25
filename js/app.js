@@ -254,14 +254,21 @@ function renderSection(cat) {
   const host = document.getElementById(`section-${cat.id}`);
   if (!host) return;
   if (!state.visible.has(cat.id) || !state.loaded.has(cat.id)) {
+    // Незагруженные секции — только один раз, скелетон не переписываем.
+    if (host.dataset.skeleton === '1') return;
     host.innerHTML = skeletonHtml();
+    host.dataset.skeleton = '1';
     return;
   }
+  delete host.dataset.skeleton;
   host.innerHTML = sectionHtml(cat);
 }
 
-function renderSections() {
-  for (const cat of CATEGORIES) renderSection(cat);
+/* Перерисовать только уже загруженные секции (не трогает скелетоны). */
+function renderLoadedSections() {
+  for (const cat of CATEGORIES) {
+    if (state.visible.has(cat.id) && state.loaded.has(cat.id)) renderSection(cat);
+  }
 }
 
 /* Ленивая подгрузка секций: данные и рендер — когда секция приблизилась к вьюпорту. */
@@ -781,7 +788,9 @@ function toggleCompare(id) {
   else if (state.compareIds.length < 3) state.compareIds = [...state.compareIds, id];
   renderHeaderBadges();
   renderTray();
-  renderSections();
+  const comp = findComponent(id);
+  if (comp) renderSection(CATEGORIES.find((x) => x.id === comp.category));
+  else renderLoadedSections();
 }
 
 function toggleBuildPart(c) {
@@ -790,7 +799,7 @@ function toggleBuildPart(c) {
   else next[c.category] = c;
   state.build = next;
   renderHeaderBadges();
-  renderSections();
+  renderSection(CATEGORIES.find((x) => x.id === c.category));
   if (state.showBuild || state.selected) renderOverlay();
 }
 
@@ -800,7 +809,7 @@ function setBuildPart(cat, component) {
   else delete next[cat];
   state.build = next;
   renderHeaderBadges();
-  renderSections();
+  renderSection(CATEGORIES.find((x) => x.id === cat));
   if (state.showBuild) renderOverlay();
 }
 
@@ -829,7 +838,7 @@ function applyPreset(preset) {
   }
   state.build = next;
   renderHeaderBadges();
-  renderSections();
+  for (const catId of Object.keys(preset.parts)) renderSection(CATEGORIES.find((x) => x.id === catId));
   renderOverlay();
 }
 
@@ -901,7 +910,7 @@ document.addEventListener('click', (e) => {
       state.compareIds = [];
       renderHeaderBadges();
       renderTray();
-      renderSections();
+      renderLoadedSections();
       break;
     case 'add-build': {
       const c = findComponent(id);
@@ -932,7 +941,7 @@ document.addEventListener('click', (e) => {
     case 'clear-build':
       state.build = {};
       renderHeaderBadges();
-      renderSections();
+      renderLoadedSections();
       renderOverlay();
       break;
     case 'load-preset': {
@@ -1014,7 +1023,7 @@ function initShell() {
   renderHeaderBadges();
   renderBanner();
   renderTray();
-  renderSections();
+  for (const cat of CATEGORIES) renderSection(cat);
   setupLazySections();
   const nav = $('#cat-nav');
   nav.addEventListener('scroll', updateNavArrows, { passive: true });
@@ -1036,7 +1045,7 @@ window.addEventListener('keydown', (e) => {
 /* Фид цен: при обновлении — баннер и бейджи карточек. */
 subscribePriceFeed(() => {
   renderBanner();
-  renderSections();
+  renderLoadedSections();
   if (state.selected || state.showBuild || state.showCompare) renderOverlay();
 });
 loadPriceFeed();
