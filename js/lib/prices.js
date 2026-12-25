@@ -39,6 +39,14 @@ export function getFeedState() {
   return state;
 }
 
+/** Дата последнего обновления фида (updatedAt) для интерфейса, '' — если нет. */
+export function formatFeedDate(feed) {
+  if (!feed || !feed.updatedAt) return '';
+  const d = new Date(feed.updatedAt);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 export function subscribePriceFeed(fn) {
   listeners.add(fn);
   return () => {

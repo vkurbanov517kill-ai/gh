@@ -5,7 +5,7 @@ import {
   getIcon, tierLabel, tierClass, caseLabel, useCaseClass, coresLabel, componentsLabel,
   versionLabel, versionClass, formatPriceRange, storeSearchUrls, copyText, esc,
 } from './lib/ui.js';
-import { loadPriceFeed, getFeed, subscribePriceFeed, priceDrop, countDrops } from './lib/prices.js';
+import { loadPriceFeed, getFeed, subscribePriceFeed, priceDrop, countDrops, formatFeedDate } from './lib/prices.js';
 import { checkCompatibility, findReplacements, getSummary } from './lib/compatibility.js';
 import { BUILD_PRESETS } from './data/presets.js';
 import { icon } from './icons.js';
@@ -95,14 +95,18 @@ function renderBanner() {
   const host = $('#banner-host');
   const feed = getFeed();
   const drops = countDrops(feed);
-  if (!feed || drops === 0 || state.hideBanner) {
+  const updated = formatFeedDate(feed);
+  if (!feed || state.hideBanner || (drops === 0 && !updated)) {
     host.innerHTML = '';
     return;
   }
+  const text = drops > 0
+    ? `Снижение цен: <b class="mono">${drops}</b> ${pluralRu(drops)} в каталоге — ищите бейдж «↓» на карточках.${updated ? ` Цены обновлены: <b class="mono">${updated}</b>.` : ''}`
+    : `Цены обновлены: <b class="mono">${updated}</b>.`;
   host.innerHTML = `
     <div class="banner">
       <div class="banner-text">${icon('TrendingDown', 'i-16 shrink0')}
-        <span>Снижение цен: <b class="mono">${drops}</b> ${pluralRu(drops)} в каталоге — ищите бейдж «↓» на карточках.</span>
+        <span>${text}</span>
       </div>
       <button class="icon-btn banner-close" data-act="hide-banner" aria-label="Скрыть уведомление о снижении цен">${icon('X', 'i-16')}</button>
     </div>`;
