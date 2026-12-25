@@ -21,8 +21,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Update prices.json
-        run: python3 scripts/update-prices.py
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Parse prices
+        run: python3 scripts/parse_prices.py
 
       # Коммит только если файл реально изменился.
       - name: Commit prices.json if changed

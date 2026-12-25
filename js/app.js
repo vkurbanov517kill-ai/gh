@@ -96,6 +96,8 @@ function renderBanner() {
   const feed = getFeed();
   const drops = countDrops(feed);
   const updated = formatFeedDate(feed);
+  const footerDate = $('#prices-updated');
+  if (footerDate) footerDate.textContent = updated ? `Цены обновлены: ${updated}` : '';
   if (!feed || state.hideBanner || (drops === 0 && !updated)) {
     host.innerHTML = '';
     return;
@@ -1019,6 +1021,7 @@ function initShell() {
       <footer class="footer">
         <div class="footer-icon">${icon('SlidersHorizontal', 'i-16')}</div>
         <p>Характеристики — примерные данные для справочного выбора. Цены — ориентировочные диапазоны и могут отличаться в зависимости от магазина и региона.</p>
+        <p id="prices-updated" class="dim"></p>
       </footer>
     </main>
     <div id="tray-host"></div>
