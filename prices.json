@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:14:27Z",
+  "updatedAt": "2026-12-30T13:24:55Z",
   "source": "demo-feed",
   "currency": "RUB",
   "note": "Контракт: items[componentId] = { low, high, wasLow, wasHigh } в тысячах рублей (К ₽), где low/high — текущая цена, wasLow/wasHigh — обычная. Необязательные поля: sourceUrl — прямая ссылка на товар (для парсинга), inStock — boolean наличия. updatedAt — ISO-дата последнего обновления.",
